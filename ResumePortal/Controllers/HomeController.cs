@@ -22,10 +22,10 @@ namespace ResumePortal.Controllers
             portal.FirstName = resumePortalModel.FirstName;
             portal.LastName = resumePortalModel.LastName;
             portal.Designation = resumePortalModel.Designation;
-            if(  !string.IsNullOrEmpty(resumePortalModel.EducationInfo))
-            portal.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
-           // portal.Gender = resumePortalModel.Gender ? "Male" : "Female";
-           // portal.Phone = resumePortalModel.Phone;
+            if (!string.IsNullOrEmpty(resumePortalModel.EducationInfo))
+                portal.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
+            portal.ProfileImage = resumePortalModel.ProfileImage;
+            portal.Description = resumePortalModel.Description;
 
             ResumeBuilder resumeBuilder = new ResumeBuilder(portal);
             resumeBuilder.createResume();

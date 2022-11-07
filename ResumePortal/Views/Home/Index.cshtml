@@ -9,21 +9,22 @@
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingOne">
                     <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                        Personal Information
+                        <strong>Personal Information</strong>
                     </button>
                 </h2>
-                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne">
                     <div class="accordion-body">
                         <div class="col-md-12 row mb-1 ">
                             <div class="h-100 d-inline-block col-md-2">
                                 <div>
-                                    <label for="profilePhoto" class="form-label photo-header">Photo</label>
-                                    <button id="profilePhoto" class="h-photoSection form-control cropme" style="outline: none;" aria-describedby="photoHelp">
+                                    <label for="profilePhoto" class="form-label photo-header">Photo(300x303)</label>
+                                    <button type="button" id="profilePhoto" class="h-photoSection form-control cropme" style="outline: none;" aria-describedby="photoHelp">
                                         <svg class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 text-gray-400">
                                             <path fill-rule="evenodd" d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.586a1 1 0 0 1-.707-.293l-1.121-1.121A2 2 0 0 0 11.172 3H8.828a2 2 0 0 0-1.414.586L6.293 4.707A1 1 0 0 1 5.586 5H4zm6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd"></path>
                                         </svg>
                                     </button>
-                                    <small id="photoHelp" class="form-text text-muted">Recommended resolution is 300x303</small>
+                                    @Html.HiddenFor(mode => Model.ProfileImage, new { @id = "hdnProfileImage" })
+                                    @*<small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>*@
                                 </div>
                             </div>
                             <div class="col-md-10 row">
@@ -42,7 +43,6 @@
                                 <div class="col-md-6 mt-3">
                                     <label for="txtlastName" class="form-label">Phone:</label>
                                     @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @id = "txtlastName"})
-                                    @*<input type="text" id="lastName" class="form-control" />*@
                                 </div>
                             </div>
                         </div>
@@ -62,47 +62,9 @@
                                     </label>
                                 </div>
                             </div>
-                            <div class="col-md-3 mt-3">
-                                <label for="aadharNumber" class="form-label">Aadhar Number:</label>
-                                @Html.TextBoxFor(model => model.Aadhar, new { @class = "form-control", @id = "aadharNumber"})
-                            </div>
-                            <div class="col-md-3 mt-3">
-                                <label for="passport" class="form-label">Passport:</label>
-                                @Html.TextBoxFor(model => model.Passport, new { @class = "form-control", @id = "passport"})
-                            </div>
-                            <div class="col-md-3 mt-3">
-                                <label for="PAN" class="form-label">PAN Number:</label>
-                                @Html.TextBoxFor(model => model.PANNumber, new { @class = "form-control", @id = "PAN"})
-                            </div>
-                        </div>
-                        <div class="col-md-12 row">
-                            <div class="col-md-3 mt-3">
-                                <label for="txtdob" class="form-label">DOB:</label>
-                                @Html.TextBoxFor(model => model.DOB, new { @class = "form-control", @id = "txtdob"})
-                            </div>
                             <div class="col-md-9 mt-3">
-                                <label for="address1" class="form-label">Address Line 1:</label>
-                                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control", @id = "address1"})
-                            </div>
-                        </div>
-                        <div class="col-md-12 row">
-                            <div class="col-md-12 mt-3">
-                                <label for="addressline2" class="form-label">Address Line 2:</label>
-                                @Html.TextBoxFor(model => model.AdderssLine2, new { @class = "form-control", @id = "addressline2"})
-                            </div>
-                        </div>
-                        <div class="col-md-12 row">
-                            <div class="col-md-4 mt-3">
-                                <label for="city" class="form-label">City:</label>
-                                @Html.TextBoxFor(model => model.City, new { @class = "form-control", @id = "city"})
-                            </div>
-                            <div class="col-md-4 mt-3">
-                                <label for="nationality" class="form-label">Nationality:</label>
-                                @Html.TextBoxFor(model => model.Nationality, new { @class = "form-control", @id = "nationality"})
-                            </div>
-                            <div class="col-md-4 mt-3">
-                                <label for="code" class="form-label">Postal Code:</label>
-                                @Html.TextBoxFor(model => model.PostalCode, new { @class = "form-control", @id = "code"})
+                                <label for="txtDescription" class="form-label">Description:</label>
+                                @Html.TextAreaFor(model => model.Aadhar, new { @class = "form-control", @id = "txtDescription"})
                             </div>
                         </div>
                     </div>
@@ -111,13 +73,12 @@
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingTwo">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        Education
+                        <strong>Education</strong>
                     </button>
                 </h2>
-                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo">
                     <div class="accordion-body">
                         <div class="col-md-12 row">
-                            @*<input type="hidden" id="educationdata" name="educationdata" />*@
                             @Html.HiddenFor(model => model.EducationInfo, new { @id = "educationdata" })
                             <table id="tblEducation" class="col-md-12">
                                 <thead>
@@ -127,7 +88,7 @@
                                         <td class="col-md-2"><label for="txtStartMonth1" class="form-label">Start Date:</label></td>
                                         <td class="col-md-2"><label for="txtEndMonth1" class="form-label">End Date:</label></td>
                                         <td class="col-md-2"><label for="txtPrecentage1" class="form-label">Percentage:</label></td>
-                                        <td class="col-md-2"><label for="lblOptions" class="form-label">Options:</label></td>
+                                        @*<td class="col-md-2"><label for="lblOptions" class="form-label">Options:</label></td>*@
                                     </tr>
                                 </thead>
                                 <tbody id="tbdEducation">
@@ -159,7 +120,7 @@
                                         </td>
                                         <td class="col-md-2 mt-3">
                                             <div>
-                                                <input type="button" value="Add" class="btn btn-warning" onclick="addEducationRow()" />
+                                                <input type="button" value="Add" class="btn btn-primary" onclick="addEducationRow()" />
                                             </div>
                                         </td>
                                     </tr>
@@ -172,10 +133,10 @@
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingThree">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                        Employment
+                        <strong>Employment</strong>
                     </button>
                 </h2>
-                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree">
                     <div class="accordion-body">
                         <div class="col-md-12 row">
                             <input type="hidden" id="employmentdata" />
@@ -208,8 +169,9 @@
                                         </td>
                                         <td class="col-md-2">
                                             <div>
-                                                <label for="btnoptions" class="form-label">Options:</label><br />
-                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-warning" onclick="addEmployment()" />
+                                                @*<label for="btnoptions" class="form-label">Options:</label><br />*@
+                                                <br />
+                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addEmployment()" />
                                             </div>
                                         </td>
                                     </tr>
@@ -248,10 +210,10 @@
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingFour">
                     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                        Skills
+                        <strong>Skills</strong>
                     </button>
                 </h2>
-                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionExample">
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
                     <div class="accordion-body">
                         <div class="col-md-12 row">
                             <div class="col-md-6 mt-3">
@@ -279,7 +241,7 @@
                     &nbsp;
                 </div>
                 <div class="col-md-3 mt-3">
-                    <input type="submit" style="float: right;" class="btn btn-warning" value="Generate Resume" />
+                    <input type="submit" style="float: right;" class="btn btn-primary" value="Generate Resume" />
                 </div>
             </div>
         </div>

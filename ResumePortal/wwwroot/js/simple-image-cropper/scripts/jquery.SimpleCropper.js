@@ -209,7 +209,7 @@
             var dataUrl = canvas.toDataURL();
             var imageFoo = document.createElement('img');
             imageFoo.src = dataUrl;
-
+            $("#hdnProfileImage").val(dataUrl);
             // Append it to the body element
             $('#preview').delay(100).hide();
             $('#modal').hide();
