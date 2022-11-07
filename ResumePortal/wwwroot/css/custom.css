@@ -1,0 +1,23 @@
+﻿.devon-logo {
+    width: 50%;
+    float: left;
+}
+
+.h-photoSection {
+    height: 100px !important;
+    width: 100px !important;
+}
+
+.camera {
+    width: 25px;
+}
+
+.photo-header {
+    margin-right: 70% !important;
+}
+
+.form-control-x {
+    width: auto !important;
+}
+
+

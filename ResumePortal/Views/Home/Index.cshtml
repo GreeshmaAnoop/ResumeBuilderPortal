@@ -1,0 +1,288 @@
+﻿@model ResumePortal.ResumePortalModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form method="post" enctype="multipart/form-data" asp-controller="Home" asp-action="Index">
+    <div class="text-center">
+        <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Personal Information
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <div class="col-md-12 row mb-1 ">
+                            <div class="h-100 d-inline-block col-md-2">
+                                <div>
+                                    <label for="profilePhoto" class="form-label photo-header">Photo</label>
+                                    <button id="profilePhoto" class="h-photoSection form-control cropme" style="outline: none;" aria-describedby="photoHelp">
+                                        <svg class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 text-gray-400">
+                                            <path fill-rule="evenodd" d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.586a1 1 0 0 1-.707-.293l-1.121-1.121A2 2 0 0 0 11.172 3H8.828a2 2 0 0 0-1.414.586L6.293 4.707A1 1 0 0 1 5.586 5H4zm6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </button>
+                                    <small id="photoHelp" class="form-text text-muted">Recommended resolution is 300x303</small>
+                                </div>
+                            </div>
+                            <div class="col-md-10 row">
+                                <div class="col-md-6 mt-3">
+                                    <label for="txtFirstName" class="form-label ">First name:</label>
+                                    @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "txtFirstName" })
+                                </div>
+                                <div class="col-md-6 mt-3">
+                                    <label for="txtLastName" class="form-label">Last name:</label>
+                                    @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "txtLastName" })
+                                </div>
+                                <div class="col-md-6 mt-3">
+                                    <label for="txtDesignation" class="form-label">Designation:</label>
+                                    @Html.TextBoxFor(model => model.Designation, new { @class = "form-control", @id = "txtDesignation"})
+                                </div>
+                                <div class="col-md-6 mt-3">
+                                    <label for="txtlastName" class="form-label">Phone:</label>
+                                    @Html.TextBoxFor(model => model.Phone, new { @class = "form-control", @id = "txtlastName"})
+                                    @*<input type="text" id="lastName" class="form-control" />*@
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 row">
+                            <div class="col-md-3 mt-3" id="gender">
+                                <label for="gender" class="form-label">Gender:</label>
+                                <div class="form-check form-check-inline" style="float:left;">
+                                    @Html.RadioButtonFor(model => model.Gender, true, new { @class = "form-check-input", @id = "flexRadioMale"})
+                                    <label class="form-check-label" for="flexRadioMale">
+                                        Male
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    @Html.RadioButtonFor(model => model.Gender, false, new { @class = "form-check-input", @id = "flexRadioFemale"})
+                                    <label class="form-check-label" for="flexRadioFemale">
+                                        Female
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mt-3">
+                                <label for="aadharNumber" class="form-label">Aadhar Number:</label>
+                                @Html.TextBoxFor(model => model.Aadhar, new { @class = "form-control", @id = "aadharNumber"})
+                            </div>
+                            <div class="col-md-3 mt-3">
+                                <label for="passport" class="form-label">Passport:</label>
+                                @Html.TextBoxFor(model => model.Passport, new { @class = "form-control", @id = "passport"})
+                            </div>
+                            <div class="col-md-3 mt-3">
+                                <label for="PAN" class="form-label">PAN Number:</label>
+                                @Html.TextBoxFor(model => model.PANNumber, new { @class = "form-control", @id = "PAN"})
+                            </div>
+                        </div>
+                        <div class="col-md-12 row">
+                            <div class="col-md-3 mt-3">
+                                <label for="txtdob" class="form-label">DOB:</label>
+                                @Html.TextBoxFor(model => model.DOB, new { @class = "form-control", @id = "txtdob"})
+                            </div>
+                            <div class="col-md-9 mt-3">
+                                <label for="address1" class="form-label">Address Line 1:</label>
+                                @Html.TextBoxFor(model => model.AddressLine1, new { @class = "form-control", @id = "address1"})
+                            </div>
+                        </div>
+                        <div class="col-md-12 row">
+                            <div class="col-md-12 mt-3">
+                                <label for="addressline2" class="form-label">Address Line 2:</label>
+                                @Html.TextBoxFor(model => model.AdderssLine2, new { @class = "form-control", @id = "addressline2"})
+                            </div>
+                        </div>
+                        <div class="col-md-12 row">
+                            <div class="col-md-4 mt-3">
+                                <label for="city" class="form-label">City:</label>
+                                @Html.TextBoxFor(model => model.City, new { @class = "form-control", @id = "city"})
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label for="nationality" class="form-label">Nationality:</label>
+                                @Html.TextBoxFor(model => model.Nationality, new { @class = "form-control", @id = "nationality"})
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label for="code" class="form-label">Postal Code:</label>
+                                @Html.TextBoxFor(model => model.PostalCode, new { @class = "form-control", @id = "code"})
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Education
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <div class="col-md-12 row">
+                            @*<input type="hidden" id="educationdata" name="educationdata" />*@
+                            @Html.HiddenFor(model => model.EducationInfo, new { @id = "educationdata" })
+                            <table id="tblEducation" class="col-md-12">
+                                <thead>
+                                    <tr class="col-md-12 row">
+                                        <td class="col-md-2"><label for="txtEducation1" class="form-label">Discipline:</label></td>
+                                        <td class="col-md-2"><label for="txtSchool1" class="form-label">School:</label></td>
+                                        <td class="col-md-2"><label for="txtStartMonth1" class="form-label">Start Date:</label></td>
+                                        <td class="col-md-2"><label for="txtEndMonth1" class="form-label">End Date:</label></td>
+                                        <td class="col-md-2"><label for="txtPrecentage1" class="form-label">Percentage:</label></td>
+                                        <td class="col-md-2"><label for="lblOptions" class="form-label">Options:</label></td>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbdEducation">
+                                    <tr id="rowid1" class="col-md-12 row">
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="text" id="txtEducation1" class="form-control " onblur="getEducation(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="text" id="txtSchool1" class="form-control  schoolinfo" onblur="getSchool(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="text" id="txtStartMonth1" class="form-control  datepicker" onblur="getStartDate(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="text" id="txtEndMonth1" class="form-control  datepicker" onblur="getEndDate(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="text" id="txtPrecentage1" class="form-control  " onblur="getPercetange(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2 mt-3">
+                                            <div>
+                                                <input type="button" value="Add" class="btn btn-warning" onclick="addEducationRow()" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Employment
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <div class="col-md-12 row">
+                            <input type="hidden" id="employmentdata" />
+                            <table id="tblEmployement" class="col-md-12">
+                                <tbody id="tbdEmployement">
+                                    <tr id="emprow1" class="col-md-12 row">
+                                        <td class="col-md-2">
+                                            <div>
+                                                <label for="txtProjectName1" class="form-label">Project Name:</label>
+                                                <input type="text" id="txtProjectName1" class="form-control" onblur="getProjectName(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <div>
+                                                <label for="txtDesignation1" class="form-label">Designation:</label>
+                                                <input type="text" id="txtDesignation1" class="form-control" onblur="getDesignation(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtOrganization1" class="form-label">Organization:</label>
+                                                <input type="text" id="txtOrganization1" class="form-control" onblur="getOrganization(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtTechnologies1" class="form-label">Technologies Used:</label>
+                                                <input type="text" id="txtTechnologies1" class="form-control" onblur="getTechnologiesUsed(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <div>
+                                                <label for="btnoptions" class="form-label">Options:</label><br />
+                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-warning" onclick="addEmployment()" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr id="emprow1" class="col-md-12 row">
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtProjectDescription1" class="form-label">Project Description:</label>
+                                                <input type="text" id="txtProjectDescription1" class="form-control" onblur="getProjectDescription(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtRoles1" class="form-label">Role:</label>
+                                                <input type="text" id="txtRoles1" class="form-control" onblur="getRole(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtProjectStart1" class="form-label">Start Date:</label>
+                                                <input type="text" id="txtProjectStart1" class="form-control" onblur="getProjectStartDate(1)" />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-3">
+                                            <div>
+                                                <label for="txtProjectEnd1" class="form-label">End Date:</label>
+                                                <input type="text" id="txtProjectEnd1" class="form-control" onblur="getProjectEndDate(1)" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        Skills
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <div class="col-md-12 row">
+                            <div class="col-md-6 mt-3">
+                                <label for="txtTechnologies" class="form-label">Technologies</label>
+                                @Html.TextAreaFor(model => model.Technologies, new { @class = "form-control", @id = "txtTechnologies" })
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label for="txtPlatforms" class="form-label">Platforms</label>
+                                @Html.TextAreaFor(model => model.Platforms, new { @class = "form-control", @id = "txtPlatforms" })
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label for="txtSpecialization" class="form-label">Specializations</label>
+                                @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization" })
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label for="txtCertification" class="form-label">Certifications</label>
+                                @Html.TextAreaFor(model => model.Certifications, new { @class = "form-control", @id = "txtCertification" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 row">
+                <div class="col-md-9 mt-3">
+                    &nbsp;
+                </div>
+                <div class="col-md-3 mt-3">
+                    <input type="submit" style="float: right;" class="btn btn-warning" value="Generate Resume" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
