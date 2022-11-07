@@ -20,6 +20,7 @@ namespace ResumeDocumentParser
         public string Certifications { get; set; }
         public ICollection<Employment> Employments { get; set; } = new ObservableCollection<Employment>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
+        public string ProfileImage { get; set; }
     }
 
     public class Employment
