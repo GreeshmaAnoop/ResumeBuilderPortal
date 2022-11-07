@@ -28,7 +28,7 @@ namespace ResumeDocumentParser
             object missing = System.Reflection.Missing.Value;
 
             // Set your filename here; defaults to saving to your downloads
-            outputFile = SetFileDetails(_profile.FirstName + _profile.MiddleName ?? "" +  _profile.LastName??"" + "_Resume");
+            outputFile = SetFileDetails(_profile.FirstName + (_profile.MiddleName ?? "") +  (_profile.LastName??"") + "_Resume");
 
             InitializeWordObjects(_resumeTemplate);
 
@@ -53,12 +53,12 @@ namespace ResumeDocumentParser
 
             // add the employer details
             // /* need to handle for current company - todate   -- To do
-            addEmployers(_profile);
+            addEmployers(_profile.Employments);
 
             // add skills       -- To do
 
             // add Projects - Roles and Responsibilities
-            addProjectExperience(_profile.Experience);
+            addProjectExperience(_profile.Employments);
 
             // add Education 
             addEducationDetails(_profile.EducationDetails);
@@ -78,7 +78,7 @@ namespace ResumeDocumentParser
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter("\r\n");
-                range.InsertAfter(e.School + ", " + e.Place ?? "" + "\r\n");
+                range.InsertAfter(e.School + ", " + (e.Place ?? "") + "\r\n");
                 range.InsertAfter(e.StartDate + " - " + e.EndDate);
                 //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                 range.Font.Bold = Convert.ToInt32(false);
@@ -89,7 +89,7 @@ namespace ResumeDocumentParser
             }
         }
 
-        private void addEmployers(ICollection<Experience> employerslist)
+        private void addEmployers(ICollection<Employment> employerslist)
         {
             var range = wordDoc.Bookmarks["Employers"].Range;
             if(employerslist != null)
@@ -109,7 +109,7 @@ namespace ResumeDocumentParser
 
         }
 
-        private void addProjectExperience(ICollection<Experience> employerslist)
+        private void addProjectExperience(ICollection<Employment> employerslist)
         {
             var range = wordDoc.Bookmarks["Projects"].Range;
             if(employerslist!=null)
@@ -181,7 +181,7 @@ namespace ResumeDocumentParser
                 range.InsertAfter(skills[i]);
                 range.InsertParagraphAfter();
             }
-            // range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
+            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
         }
         private void addProfileName(string name)
         {

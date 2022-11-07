@@ -18,13 +18,13 @@ namespace ResumeDocumentParser
         public string Platforms { get; set; }
         public string Specialization { get; set; }
         public string Certifications { get; set; }
-        public ICollection<Experience> Experience { get; set; } = new ObservableCollection<Experience>();
+        public ICollection<Employment> Employments { get; set; } = new ObservableCollection<Employment>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
     }
 
-    public class Experience
+    public class Employment
     {
-        public Experience()
+        public Employment()
         {
             Projects = new ObservableCollection<Project>();
         }

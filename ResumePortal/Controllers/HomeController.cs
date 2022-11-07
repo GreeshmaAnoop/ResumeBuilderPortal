@@ -24,8 +24,8 @@ namespace ResumePortal.Controllers
             portal.Designation = resumePortalModel.Designation;
             if(  !string.IsNullOrEmpty(resumePortalModel.EducationInfo))
             portal.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
-            portal.Gender = resumePortalModel.Gender ? "Male" : "Female";
-            portal.Phone = resumePortalModel.Phone;
+           // portal.Gender = resumePortalModel.Gender ? "Male" : "Female";
+           // portal.Phone = resumePortalModel.Phone;
 
             ResumeBuilder resumeBuilder = new ResumeBuilder(portal);
             resumeBuilder.createResume();

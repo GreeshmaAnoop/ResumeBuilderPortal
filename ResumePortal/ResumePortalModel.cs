@@ -11,16 +11,24 @@ namespace ResumePortal
         public string FirstName { get; set; }
         public string MiddleName { get; set; }
         public string LastName { get; set; }
-        public string CompanyEmail { get; set; }
+        public string Email { get; set; }
+        public int Phone { get; set; }
         public string Designation { get; set; }
-        public string Description { get; set; }
         public bool Gender { get; set; }
+        public string Aadhar { get; set; }
+        public string PANNumber { get; set; }
+        public string Passport { get; set; }
+        public string AddressLine1 { get; set; }
+        public string AdderssLine2 { get; set; }
+        public string PostalCode { get; set; }
+        public string DOB { get; set; }
         public string City { get; set; }
         public string Nationality { get; set; }
         public string Technologies { get; set; }
         public string Platforms { get; set; }
         public string Specialization { get; set; }
         public string Certifications { get; set; }
+        public string EducationInfo { get; set; }
         public ICollection<Experience> Experience { get; set; } = new ObservableCollection<Experience>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
     }
