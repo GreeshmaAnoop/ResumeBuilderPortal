@@ -2,6 +2,7 @@
 using System;
 using System.Reflection;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace ResumeDocumentParser
 {
@@ -33,7 +34,8 @@ namespace ResumeDocumentParser
             InitializeWordObjects(_resumeTemplate);
 
             // add the profile photo  -- Todo
-            addProfilePhoto();
+
+            addProfilePhoto(_profile.ProfileImage);
 
             // add the profile Name
             addProfileName(_profile.FirstName + " " + _profile.LastName);
@@ -65,8 +67,10 @@ namespace ResumeDocumentParser
 
             
             wordDoc.SaveAs(FileName: outputFile);
+            
             wordDoc.Close(ref missing, ref missing, ref missing);
             wordApp.Quit(ref missing, ref missing, ref missing);
+            System.Runtime.InteropServices.Marshal.ReleaseComObject(wordDoc);
         }
 
         private void addEducationDetails(ICollection<Education> educationList)
@@ -197,16 +201,26 @@ namespace ResumeDocumentParser
         {
             wordDoc.Bookmarks["Description"].Range.Text = description;
         }
-        private void addProfilePhoto()
+        private void addProfilePhoto(string profileImageBase64)
         {
-            var shape = wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(@"C:\Users\GREESHMA\Downloads\Picture1.png", false, true);
+            var bytes = Convert.FromBase64String(profileImageBase64);
+            using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory+"test.png", FileMode.Create))
+            {
+                imageFile.Write(bytes, 0, bytes.Length);
+                imageFile.Flush();
+                
+            }
+
+            wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(AppDomain.CurrentDomain.BaseDirectory + "test.png", false, true);
+
+            //var shape = wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(@"C:\Users\GREESHMA\Downloads\Picture1.png", false, true);
             //shape.Width = 100;
             //shape.Height = 100;
         }
 
         private void InitializeWordObjects(string template)
         {
-            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = true };
+            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = false };
             //Creating new word document based on the template.
             wordDoc = wordApp.Documents.Add(template);
 
