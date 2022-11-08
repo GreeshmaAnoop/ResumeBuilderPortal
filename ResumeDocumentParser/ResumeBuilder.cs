@@ -23,7 +23,7 @@ namespace ResumeDocumentParser
             _profile = profile;
 
             // InitializeWordObjects
-            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = true };
+            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = false };
             //Creating new word document based on the template.
             wordDoc = wordApp.Documents.Add(_resumeTemplate);
         }
@@ -90,21 +90,24 @@ namespace ResumeDocumentParser
         private void addEducationDetails(ICollection<Education> educationList)
         {
             var range = wordDoc.Bookmarks["Education"].Range;
-            foreach (var e in educationList)
+            if (educationList != null)
             {
-                range.InsertAfter(e.Discipline + ", ");
-                range.Font.Bold = Convert.ToInt32(true);
-                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
-                range.InsertAfter(e.StartDate + " - " + e.EndDate + ", " + e.Percentage);
-                //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
-                range.InsertAfter(e.StartDate + " - " + e.EndDate);
-                range.Font.Bold = Convert.ToInt32(false);
-                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
+                foreach (var e in educationList)
+                {
+                    range.InsertAfter(e.Discipline + ", ");
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
+                    range.InsertAfter(e.StartDate + " - " + e.EndDate);
+                    range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
+                    //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
 
+                }
+                range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
             }
-            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
 
         }
 
@@ -123,7 +126,7 @@ namespace ResumeDocumentParser
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
-                    range.InsertAfter("\r\n");
+                    
                 }
 
         }
