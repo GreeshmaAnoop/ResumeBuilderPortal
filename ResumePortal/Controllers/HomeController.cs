@@ -24,8 +24,13 @@ namespace ResumePortal.Controllers
             portal.Designation = resumePortalModel.Designation;
             if (!string.IsNullOrEmpty(resumePortalModel.EducationInfo))
                 portal.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
-            portal.ProfileImage = resumePortalModel.ProfileImage.Split(',')[1];
+            if (!string.IsNullOrEmpty(portal.ProfileImage))
+                portal.ProfileImage = resumePortalModel.ProfileImage.Split(',')[1];
             portal.Description = resumePortalModel.Description;
+            portal.Platforms = resumePortalModel.Platforms;
+            portal.Specialization = resumePortalModel.Specialization;   
+            portal.Technologies = resumePortalModel.Technologies;
+
 
             ResumeBuilder resumeBuilder = new ResumeBuilder(portal);
             resumeBuilder.createResume();

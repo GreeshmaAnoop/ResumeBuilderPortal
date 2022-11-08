@@ -29,13 +29,13 @@ namespace ResumeDocumentParser
             object missing = System.Reflection.Missing.Value;
 
             // Set your filename here; defaults to saving to your downloads
-            outputFile = SetFileDetails(_profile.FirstName + (_profile.MiddleName ?? "") +  (_profile.LastName??"") + "_Resume");
+            outputFile = SetFileDetails(_profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume");
 
             InitializeWordObjects(_resumeTemplate);
 
             // add the profile photo  -- Todo
-
-            addProfilePhoto(_profile.ProfileImage);
+            if (!string.IsNullOrEmpty(_profile.ProfileImage))
+                addProfilePhoto(_profile.ProfileImage);
 
             // add the profile Name
             addProfileName(_profile.FirstName + " " + _profile.LastName);
@@ -55,22 +55,21 @@ namespace ResumeDocumentParser
 
             // add the employer details
             // /* need to handle for current company - todate   -- To do
-            addEmployers(_profile.Employments);
+            addEmployers(_profile.Employers);
 
             // add skills       -- To do
+            addSkills();
 
             // add Projects - Roles and Responsibilities
-            addProjectExperience(_profile.Employments);
+            addProjectExperience(_profile.Projects);
 
             // add Education 
             addEducationDetails(_profile.EducationDetails);
 
-            
+
             wordDoc.SaveAs(FileName: outputFile);
-            
             wordDoc.Close(ref missing, ref missing, ref missing);
             wordApp.Quit(ref missing, ref missing, ref missing);
-            System.Runtime.InteropServices.Marshal.ReleaseComObject(wordDoc);
         }
 
         private void addEducationDetails(ICollection<Education> educationList)
@@ -81,30 +80,120 @@ namespace ResumeDocumentParser
                 range.InsertAfter(e.Discipline);
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
-                range.InsertAfter(e.School + ", " + (e.Place ?? "") + "\r\n");
-                range.InsertAfter(e.StartDate + " - " + e.EndDate);
+                range.InsertAfter(e.School ?? "" + ((", " + e.Place) ?? "") + " , ");
+                range.InsertAfter(e.StartDate + " - " + e.EndDate + ", " + e.Percentage);
                 //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
+                range.InsertAfter(e.StartDate + " - " + e.EndDate);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertParagraphAfter();
-                range.InsertParagraphAfter();
+                range.InsertAfter("\r\n");
 
             }
+            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
+
         }
 
-        private void addEmployers(ICollection<Employment> employerslist)
+        private void addEmployers(ICollection<Employer> employerslist)
         {
             var range = wordDoc.Bookmarks["Employers"].Range;
-            if(employerslist != null)
-            foreach (var emp in employerslist)
+            if (employerslist != null)
+                foreach (var emp in employerslist)
+                {
+                    range.InsertAfter(emp.CompanyName);
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
+                    range.InsertAfter(emp.Designation + "\r\n");
+                    range.InsertAfter(emp.StartDate.ToString("MMM") + " " + emp.StartDate.ToString("yyyy") + " - " + emp.EndDate.ToString("MMM") + " " + emp.EndDate.ToString("yyyy"));
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
+                    range.InsertAfter("\r\n");
+                }
+
+        }
+
+        private void addProjectExperience(ICollection<Project> projects)
+        {
+            var range = wordDoc.Bookmarks["Projects"].Range;
+
+            if (projects.Count > 0)
             {
-                range.InsertAfter(emp.CompanyName);
+
+                foreach (var project in projects)
+                {
+                    range.InsertAfter("Project : ");
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Font.Size = 10;
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter(project.Name);
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+
+
+                    range.InsertAfter("\r\n");
+                    range.InsertAfter("Description : ");
+                    range.Font.Size = 10;
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter(project.Description);
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+
+                    range.InsertAfter("\r\n");
+                    range.InsertAfter("Responsibilities : " + "\r\n");
+                    range.Font.Size = 10;
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    foreach (var r in project.Responsibilities)
+                    {
+                        range.InsertAfter(r);
+                        range.InsertParagraphAfter();
+
+                    }
+                    range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
+
+                }
+
+
+            }
+        }
+
+        private void addSkills()
+        {
+            var range = wordDoc.Bookmarks["TechnicalSkill"].Range;
+            if (!string.IsNullOrEmpty(_profile.Technologies))
+            {                
+                range.InsertAfter("Technologies :");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Technologies);
+                range.Font.Bold = Convert.ToInt32(false);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter("\r\n");
-                range.InsertAfter(emp.Designation + "\r\n");
-                range.InsertAfter(emp.FromDate.ToString("MMM") + " " + emp.FromDate.ToString("yyyy") + " - " + emp.ToDate.ToString("MMM") + " " + emp.ToDate.ToString("yyyy"));
+                range.InsertAfter("\r\n");
+            }
+
+            if (!string.IsNullOrEmpty(_profile.Specialization))
+            {
+                range.InsertAfter("Specialization :");
+                range.Font.Bold = Convert.ToInt32(true);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Specialization);
+                range.Font.Bold = Convert.ToInt32(false);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter("\r\n");
+                range.InsertAfter("\r\n");
+            }
+            if (!string.IsNullOrEmpty(_profile.Platforms))
+            {
+                range.InsertAfter("Platforms :");
+                range.Font.Bold = Convert.ToInt32(true);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Platforms);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter("\r\n");
@@ -112,70 +201,6 @@ namespace ResumeDocumentParser
             }
 
         }
-
-        private void addProjectExperience(ICollection<Employment> employerslist)
-        {
-            var range = wordDoc.Bookmarks["Projects"].Range;
-            if(employerslist!=null)
-            {
-                foreach (var emp in employerslist)
-                {
-                    if (emp.Projects.Count > 0)
-                    {
-                        range.InsertAfter(emp.CompanyName);
-                        range.Font.Bold = Convert.ToInt32(true);
-                        range.Font.Size = 20;
-                        range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                        range.InsertAfter("\r\n");
-                        foreach (var project in emp.Projects)
-                        {
-                            range.InsertAfter("Project : ");
-                            range.Font.Bold = Convert.ToInt32(true);
-                            range.Font.Size = 10;
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                            range.InsertAfter(project.Name);
-                            range.Font.Bold = Convert.ToInt32(false);
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-
-
-                            range.InsertAfter("\r\n");
-                            range.InsertAfter("Description : ");
-                            range.Font.Size = 10;
-                            range.Font.Bold = Convert.ToInt32(true);
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                            range.InsertAfter(project.Description);
-                            range.Font.Bold = Convert.ToInt32(false);
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-
-                            range.InsertAfter("\r\n");
-                            range.InsertAfter("Responsibilities : " + "\r\n");
-                            range.Font.Size = 10;
-                            range.Font.Bold = Convert.ToInt32(true);
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                            foreach (var r in project.Responsibilities)
-                            {
-                                range.InsertAfter(r);
-                                range.InsertParagraphAfter();
-
-                            }
-                            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
-                            range.Font.Bold = Convert.ToInt32(false);
-                            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                            range.InsertAfter("\r\n");
-
-                        }
-                        range.InsertAfter("\r\n");
-                    }
-                }
-
-            }
-        }
-
-        //private void addProject(Project project)
-        //{
-
-
-        //}
         private void addkeySkills(List<string> skills)
         {
             var range = wordDoc.Bookmarks["KeySkills"].Range;
@@ -204,11 +229,11 @@ namespace ResumeDocumentParser
         private void addProfilePhoto(string profileImageBase64)
         {
             var bytes = Convert.FromBase64String(profileImageBase64);
-            using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory+"test.png", FileMode.Create))
+            using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "test.png", FileMode.Create))
             {
                 imageFile.Write(bytes, 0, bytes.Length);
                 imageFile.Flush();
-                
+
             }
 
             wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(AppDomain.CurrentDomain.BaseDirectory + "test.png", false, true);

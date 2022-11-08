@@ -18,22 +18,18 @@ namespace ResumeDocumentParser
         public string Platforms { get; set; }
         public string Specialization { get; set; }
         public string Certifications { get; set; }
-        public ICollection<Employment> Employments { get; set; } = new ObservableCollection<Employment>();
+        public ICollection<Employer> Employers { get; set; } = new ObservableCollection<Employer>();
+        public ICollection<Project> Projects { get; set; } = new ObservableCollection<Project>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
         public string ProfileImage { get; set; }
     }
 
-    public class Employment
+    public class Employer
     {
-        public Employment()
-        {
-            Projects = new ObservableCollection<Project>();
-        }
         public string CompanyName { get; set; }
         public string Designation { get; set; }
-        public DateTime FromDate { get; set; }
-        public DateTime ToDate { get; set; }
-        public ICollection<Project> Projects { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
     }
 
     public class Project
@@ -43,9 +39,10 @@ namespace ResumeDocumentParser
             Responsibilities = new ObservableCollection<string>();
         }
         public string Name { get; set; }
-        public DateTime FromDate { get; set; }
-        public DateTime ToDate { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
         public string Description { get; set; }
+        public string Technologies { get; set; }
         public ICollection<string> Responsibilities { get; set; }
     }
 
@@ -56,6 +53,6 @@ namespace ResumeDocumentParser
         public string Place { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public int Percentage { get; set; }
+        public string Percentage { get; set; }
     }
 }
