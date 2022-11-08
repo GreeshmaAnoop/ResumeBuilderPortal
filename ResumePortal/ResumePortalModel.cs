@@ -29,11 +29,14 @@ namespace ResumePortal
         public string Specialization { get; set; }
         public string Certifications { get; set; }
         public string EducationInfo { get; set; }
+        public string EmploymentInfo { get; set; }
+        public string ProjectInfo { get; set; }
         public ICollection<Experience> Experience { get; set; } = new ObservableCollection<Experience>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
         public string ProfileImage { get; set; }
         public string Description { get; set; }
     }
+
     public class Experience
     {
         public Experience()

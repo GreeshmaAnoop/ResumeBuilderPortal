@@ -1,9 +1,11 @@
 ﻿var educationInfo = [];
 var projectInfo = [];
+var employmentInfo = [];
 $(document).ready(function () {
     $('.cropme').simpleCropper();
     $("#txtdob").datepicker();
     educationInfo.push({ discipline: "", school: "", startdate: "", enddate: "", gradetype: "", percentage: "" });
+    employmentInfo.push({ company: "", designation: "", startdate: "", enddate: "" });
     $('.datepicker').datepicker({
         changeMonth: true,
         changeYear: true,
@@ -99,6 +101,67 @@ function removeEducationRow(serial) {
     educationInfo.splice(serial - 1);
     $("#educationdata").val(JSON.stringify(educationInfo));
     document.getElementById("rowid" + serial).remove();
+}
+
+function addEmploymentRow(index) {
+    var count = $('#tblEmployement tr').length - 1;
+    $("#tbdEducation").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="geCompany(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onblur="getEmploymentStartDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onblur="getEmploymentEndDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()"></div></td></tr>');
+    employmentInfo.push({ company: "", designation: "", startdate: "", enddate: "" });
+    $("#employmentdata").val(JSON.stringify(educationInfo));
+
+    $('#txtCompanyStartDate' + (count + 1)).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        showButtonPanel: true,
+        dateFormat: 'M yy',
+        onClose: function (dateText, inst) {
+            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+            $(this).datepicker('setDate', new Date(year, month, 1));
+        }
+    });
+
+    $('#txtCompanyEndDate' + (count + 1)).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        showButtonPanel: true,
+        dateFormat: 'M yy',
+        onClose: function (dateText, inst) {
+            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+            $(this).datepicker('setDate', new Date(year, month, 1));
+        }
+    });
+}
+
+function removeEmploymentRow(serial) {
+    employmentInfo.splice(serial - 1);
+    $("#employmentdata").val(JSON.stringify(educationInfo));
+    document.getElementById("emprow" + serial).remove();
+}
+
+function getCompany(serial) {
+    let company = $("#txtCompany" + serial).val();
+    employmentInfo[serial - 1].company = company;
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
+}
+
+function getDesignation(serial) {
+    let designation = $("#txtDesignation" + serial).val();
+    employmentInfo[serial - 1].designation = designation;
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
+}
+
+function getEmploymentStartDate(serial) {
+    let startdate = $("#txtCompanyStartDate" + serial).val();
+    employmentInfo[serial - 1].startdate = startdate;
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
+}
+
+function getEmploymentEndDate(serial) {
+    let enddate = $("#txtCompanyEndDate" + serial).val();
+    employmentInfo[serial - 1].enddate = enddate;
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
 }
 
 function addEmployment() {
