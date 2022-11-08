@@ -84,14 +84,14 @@
                 <div id="collapseEmployment" class="accordion-collapse collapse" aria-labelledby="headingEmployment">
                     <div class="accordion-body">
                         <div class="col-md-12 row">
-                            <input type="hidden" id="employmentdata" />
+                            @Html.HiddenFor(model => model.EmploymentInfo, new { @id = "employmentdata" })
                             <table id="tblEmployement" class="col-md-12">
                                 <tbody id="tbdEmployement">
                                     <tr id="emprow1" class="col-md-12 row">
                                         <td class="col-md-3">
                                             <div>
-                                                <label for="txtOrganization1" class="form-label">Organization:</label>
-                                                <input type="text" id="txtOrganization1" class="form-control" onblur="getOrganization(1)" />
+                                                <label for="txtCompany1" class="form-label">Organization:</label>
+                                                <input type="text" id="txtCompany1" class="form-control" onblur="getCompany1(1)" />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
@@ -103,19 +103,19 @@
                                         <td class="col-md-2">
                                             <div>
                                                 <label for="txtCompanyStartDate1" class="form-label">Start Date:</label>
-                                                <input type="text" id="txtCompanyStartDate1" class="form-control" onblur="" />
+                                                <input type="text" id="txtCompanyStartDate1" class="form-control datepicker" onblur="getEmploymentStartDate(1)" />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
                                                 <label for="txtCompanyEndDate1" class="form-label">End Date:</label>
-                                                <input type="text" id="txtCompanyEndDate1" class="form-control" onblur="" />
+                                                <input type="text" id="txtCompanyEndDate1" class="form-control datepicker" onblur="getEmploymentEndDate(1)" />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
                                                 <br />
-                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addEmployment()" />
+                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addEmploymentRow()" />
                                             </div>
                                         </td>
                                     </tr>
@@ -144,7 +144,7 @@
                                         <td class="col-md-1" style="width: 12.499999995%"><label for="txtStartMonth1" class="form-label">Start Date:</label></td>
                                         <td class="col-md-1" style="width: 12.499999995%"><label for="txtEndMonth1" class="form-label">End Date:</label></td>
                                         <td class="col-md-1" style="width: 12.499999995%"><label for="txtGradeType1" class="form-label">Grade:</label></td>
-                                        <td class="col-md-1" style="width: 12.499999995%"><label for="txtPrecentage1" class="form-label">Percentage:</label></td>
+                                        <td class="col-md-1" style="width: 12.499999995%"><label for="txtPrecentage1" class="form-label">Score:</label></td>
                                         @*<td class="col-md-2"><label for="lblOptions" class="form-label">Options:</label></td>*@
                                     </tr>
                                 </thead>
@@ -276,19 +276,33 @@
                 <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
                     <div class="accordion-body">
                         <div class="col-md-12 row">
-                            <div class="col-md-6 mt-3">
+                            <div class="col-md-4 mt-3">
                                 <label for="txtTechnologies" class="form-label">Technologies</label>
                                 @Html.TextAreaFor(model => model.Technologies, new { @class = "form-control", @id = "txtTechnologies" })
                             </div>
-                            <div class="col-md-6 mt-3">
+                            <div class="col-md-4 mt-3">
                                 <label for="txtPlatforms" class="form-label">Platforms</label>
                                 @Html.TextAreaFor(model => model.Platforms, new { @class = "form-control", @id = "txtPlatforms" })
                             </div>
-                            <div class="col-md-6 mt-3">
+                            <div class="col-md-4 mt-3">
                                 <label for="txtSpecialization" class="form-label">Specializations</label>
                                 @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization" })
                             </div>
-                            <div class="col-md-6 mt-3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        <strong>Crtification</strong>
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
+                    <div class="accordion-body">
+                        <div class="col-md-12 row">
+                            <div class="col-md-12 mt-3">
                                 <label for="txtCertification" class="form-label">Certifications</label>
                                 @Html.TextAreaFor(model => model.Certifications, new { @class = "form-control", @id = "txtCertification" })
                             </div>
