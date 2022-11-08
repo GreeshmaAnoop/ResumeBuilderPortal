@@ -39,7 +39,7 @@ namespace ResumeDocumentParser
                     addProfilePhoto(_profile.ProfileImage);
 
                 // add the profile Name
-                addProfileName(_profile.FirstName + " " + _profile.LastName);
+                addProfileName(_profile.FirstName + " " + ((_profile.MiddleName +" ")?? "")+ (_profile.LastName??""));
                 // add the Role name
                 addRoleName(_profile.Designation);
                 // add profile Description
