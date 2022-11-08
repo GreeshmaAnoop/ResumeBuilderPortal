@@ -66,9 +66,10 @@ namespace ResumeDocumentParser
 
                 // add Education 
                 addEducationDetails(_profile.EducationDetails);
-                
+
                 // save the doc file
-                string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
+                //string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
+                string fileName = "ResumeDoc";
                 string outputFile = AppDomain.CurrentDomain.BaseDirectory + fileName + ".docx";
                 wordDoc.SaveAs(FileName: outputFile);
 
@@ -79,6 +80,7 @@ namespace ResumeDocumentParser
 
                 // convert to stream and return it
                 FileStream stream = new FileStream((string)outputFile, FileMode.Open);
+                //File.Delete(outputFile);
                 return stream;
             }
             catch (Exception ex)
@@ -246,6 +248,7 @@ namespace ResumeDocumentParser
         }
         private void addProfilePhoto(string profileImageBase64)
         {
+            var tempPhoto = AppDomain.CurrentDomain.BaseDirectory + "test.png";
             var bytes = Convert.FromBase64String(profileImageBase64);
             using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "test.png", FileMode.Create))
             {
@@ -254,8 +257,8 @@ namespace ResumeDocumentParser
 
             }
 
-            wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(AppDomain.CurrentDomain.BaseDirectory + "test.png", false, true);
-
+            wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(tempPhoto, false, true);
+            File.Delete(tempPhoto);
             //var shape = wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(@"C:\Users\GREESHMA\Downloads\Picture1.png", false, true);
             //shape.Width = 100;
             //shape.Height = 100;
