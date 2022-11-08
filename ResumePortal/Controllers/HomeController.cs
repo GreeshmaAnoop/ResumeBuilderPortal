@@ -5,6 +5,7 @@ using System.Net.Http.Json;
 using System.Linq;
 using System.Text.Json.Serialization;
 using Newtonsoft.Json;
+using System.IO;
 
 namespace ResumePortal.Controllers
 {
@@ -18,23 +19,27 @@ namespace ResumePortal.Controllers
         [HttpPost]
         public IActionResult Index(ResumePortalModel resumePortalModel)
         {
-            Profile portal = new Profile();
-            portal.FirstName = resumePortalModel.FirstName;
-            portal.LastName = resumePortalModel.LastName;
-            portal.Designation = resumePortalModel.Designation;
+            Profile profile = new Profile();
+            profile.FirstName = resumePortalModel.FirstName;
+            profile.LastName = resumePortalModel.LastName;
+            profile.Designation = resumePortalModel.Designation;
             if (!string.IsNullOrEmpty(resumePortalModel.EducationInfo))
-                portal.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
-            if (!string.IsNullOrEmpty(portal.ProfileImage))
-                portal.ProfileImage = resumePortalModel.ProfileImage.Split(',')[1];
-            portal.Description = resumePortalModel.Description;
-            portal.Platforms = resumePortalModel.Platforms;
-            portal.Specialization = resumePortalModel.Specialization;   
-            portal.Technologies = resumePortalModel.Technologies;
+                profile.EducationDetails = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
+            if (!string.IsNullOrEmpty(resumePortalModel.ProfileImage))
+                profile.ProfileImage = resumePortalModel.ProfileImage.Split(',')[1];
+            profile.Description = resumePortalModel.Description;
+            profile.Platforms = resumePortalModel.Platforms;
+            profile.Specialization = resumePortalModel.Specialization;
+            profile.Technologies = resumePortalModel.Technologies;
 
 
-            ResumeBuilder resumeBuilder = new ResumeBuilder(portal);
-            resumeBuilder.createResume();
-            return View("Index");
+            ResumeBuilder resumeBuilder = new ResumeBuilder(profile);
+            FileStream fs = resumeBuilder.createResume();
+            return new FileStreamResult(fs, "application/vnd.ms-word")
+                {
+                FileDownloadName = profile.FirstName + (profile.MiddleName ?? "") + (profile.LastName ?? "") + "_Resume.docx"
+            };
+            //return View("Index");
         }
     }
 }

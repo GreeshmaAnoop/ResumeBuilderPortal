@@ -1,6 +1,7 @@
 ﻿using Microsoft.Office.Interop.Word;
 using System;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -9,7 +10,6 @@ namespace ResumeDocumentParser
     public class ResumeBuilder
     {
         readonly string _resumeTemplate;
-        string outputFile;
         Microsoft.Office.Interop.Word.Application wordApp;
         Microsoft.Office.Interop.Word.Document wordDoc;
         Profile _profile;
@@ -18,58 +18,73 @@ namespace ResumeDocumentParser
         public ResumeBuilder(Profile profile)
         {
             Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
-            string _filePath = Path.Combine(Directory.GetCurrentDirectory(), @"Devon_Resume_Template.dotx");
+            string _resumeTemplate = Path.Combine(Directory.GetCurrentDirectory(), @"Devon_Resume_Template.dotx");
 
-            _resumeTemplate = _filePath;
             _profile = profile;
+
+            // InitializeWordObjects
+            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = true };
+            //Creating new word document based on the template.
+            wordDoc = wordApp.Documents.Add(_resumeTemplate);
         }
 
-        public void createResume()
+        public FileStream createResume()
         {
-            object missing = System.Reflection.Missing.Value;
+            try
+            {
+                object missing = System.Reflection.Missing.Value;
+                              
+                // add the profile photo  -- Todo
+                if (!string.IsNullOrEmpty(_profile.ProfileImage))
+                    addProfilePhoto(_profile.ProfileImage);
 
-            // Set your filename here; defaults to saving to your downloads
-            outputFile = SetFileDetails(_profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume");
+                // add the profile Name
+                addProfileName(_profile.FirstName + " " + _profile.LastName);
+                // add the Role name
+                addRoleName(_profile.Designation);
+                // add profile Description
+                addProfileDescription(_profile.Description);
 
-            InitializeWordObjects(_resumeTemplate);
+                // add Key skills and Activities
+                List<string> keySkillslist = new List<string>();
+                keySkillslist.Add("EF");
+                keySkillslist.Add("REST API Services");
+                keySkillslist.Add("SQL");
+                keySkillslist.Add("Agile");
+                keySkillslist.Add("OOPs");
+                addkeySkills(keySkillslist);
 
-            // add the profile photo  -- Todo
-            if (!string.IsNullOrEmpty(_profile.ProfileImage))
-                addProfilePhoto(_profile.ProfileImage);
+                // add the employer details
+                // /* need to handle for current company - todate   -- To do
+                addEmployers(_profile.Employers);
 
-            // add the profile Name
-            addProfileName(_profile.FirstName + " " + _profile.LastName);
-            // add the Role name
-            addRoleName(_profile.Designation);
-            // add profile Description
-            addProfileDescription(_profile.Description);
+                // add skills      
+                addSkills();
 
-            // add Key skills and Activities
-            List<string> keySkillslist = new List<string>();
-            keySkillslist.Add("EF");
-            keySkillslist.Add("REST API Services");
-            keySkillslist.Add("SQL");
-            keySkillslist.Add("Agile");
-            keySkillslist.Add("OOPs");
-            addkeySkills(keySkillslist);
+                // add Projects - Roles and Responsibilities
+                addProjectExperience(_profile.Projects);
 
-            // add the employer details
-            // /* need to handle for current company - todate   -- To do
-            addEmployers(_profile.Employers);
+                // add Education 
+                addEducationDetails(_profile.EducationDetails);
+                
+                // save the doc file
+                string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
+                string outputFile = AppDomain.CurrentDomain.BaseDirectory + fileName + ".docx";
+                wordDoc.SaveAs(FileName: outputFile);
 
-            // add skills       -- To do
-            addSkills();
+                // quit word and release COM objects
+                wordDoc.Close(ref missing, ref missing, ref missing);
+                wordApp.Quit(ref missing, ref missing, ref missing);
+                Marshal.ReleaseComObject(wordDoc);
 
-            // add Projects - Roles and Responsibilities
-            addProjectExperience(_profile.Projects);
-
-            // add Education 
-            addEducationDetails(_profile.EducationDetails);
-
-
-            wordDoc.SaveAs(FileName: outputFile);
-            wordDoc.Close(ref missing, ref missing, ref missing);
-            wordApp.Quit(ref missing, ref missing, ref missing);
+                // convert to stream and return it
+                FileStream stream = new FileStream((string)outputFile, FileMode.Open);
+                return stream;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
 
         private void addEducationDetails(ICollection<Education> educationList)
@@ -77,10 +92,10 @@ namespace ResumeDocumentParser
             var range = wordDoc.Bookmarks["Education"].Range;
             foreach (var e in educationList)
             {
-                range.InsertAfter(e.Discipline);
+                range.InsertAfter(e.Discipline + ", ");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter(e.School ?? "" + ((", " + e.Place) ?? "") + " , ");
+                range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
                 range.InsertAfter(e.StartDate + " - " + e.EndDate + ", " + e.Percentage);
                 //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                 range.InsertAfter(e.StartDate + " - " + e.EndDate);
@@ -245,18 +260,10 @@ namespace ResumeDocumentParser
 
         private void InitializeWordObjects(string template)
         {
-            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = false };
-            //Creating new word document based on the template.
-            wordDoc = wordApp.Documents.Add(template);
+           
 
         }
-        private string SetFileDetails(string filename)
-        {
-            string userFilePath = @"C:\Users\GREESHMA\Downloads\";
-            return userFilePath + filename + ".docx";
-
-
-        }
+       
 
     }
 }
