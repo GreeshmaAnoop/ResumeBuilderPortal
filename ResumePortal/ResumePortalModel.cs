@@ -68,5 +68,6 @@ namespace ResumePortal
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public int Percentage { get; set; }
+        public string GradeType { get; set; }
     }
 }

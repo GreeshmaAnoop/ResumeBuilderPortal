@@ -20,4 +20,7 @@
     width: auto !important;
 }
 
-
+h1 {
+    color: blue !important;
+    text-align: center;
+}

@@ -54,5 +54,6 @@ namespace ResumeDocumentParser
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string Percentage { get; set; }
+        public string GradeType { get; set; }
     }
 }
