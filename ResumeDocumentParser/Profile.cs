@@ -35,10 +35,6 @@ namespace ResumeDocumentParser
 
     public class Project
     {
-        public Project()
-        {
-            //Responsibilities = new ObservableCollection<string>();
-        }
         public string Name { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
