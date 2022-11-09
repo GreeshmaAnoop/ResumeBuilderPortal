@@ -165,12 +165,18 @@ namespace ResumeDocumentParser
                     range.Font.Size = 10;
                     range.Font.Bold = Convert.ToInt32(true);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                    foreach (var r in project.Responsibilities)
-                    {
-                        range.InsertAfter(r);
-                        range.InsertParagraphAfter();
 
-                    }
+
+                    //foreach (var r in project.Responsibilities)
+                    //{
+                    //    range.InsertAfter(r);
+                    //    range.InsertParagraphAfter();
+                    //}
+
+                    range.InsertAfter(project.Responsibilities);
+                    range.InsertParagraphAfter();
+
+
                     range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);

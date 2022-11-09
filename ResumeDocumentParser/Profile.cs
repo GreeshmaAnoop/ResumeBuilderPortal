@@ -37,14 +37,15 @@ namespace ResumeDocumentParser
     {
         public Project()
         {
-            Responsibilities = new ObservableCollection<string>();
+            //Responsibilities = new ObservableCollection<string>();
         }
         public string Name { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public string StartDate { get; set; }
+        public string EndDate { get; set; }
         public string Description { get; set; }
         public string Technologies { get; set; }
-        public ICollection<string> Responsibilities { get; set; }
+        //public ICollection<string> Responsibilities { get; set; }
+        public string Responsibilities { get; set; }
     }
 
     public class Education

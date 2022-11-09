@@ -34,6 +34,8 @@ namespace ResumePortal.Controllers
 
             if (!string.IsNullOrEmpty(resumePortalModel.EmploymentInfo))
                 profile.Employers = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Employer>>(resumePortalModel.EmploymentInfo);
+            if (!string.IsNullOrEmpty(resumePortalModel.ProjectInfo))
+                profile.Projects = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Project>>(resumePortalModel.ProjectInfo);
 
             ResumeBuilder resumeBuilder = new ResumeBuilder(profile);
             FileStream fs = resumeBuilder.createResume();
