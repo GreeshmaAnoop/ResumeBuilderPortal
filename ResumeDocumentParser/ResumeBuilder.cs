@@ -47,11 +47,6 @@ namespace ResumeDocumentParser
 
                 // add Key skills and Activities
                 List<string> keySkillslist = new List<string>();
-                keySkillslist.Add("EF");
-                keySkillslist.Add("REST API Services");
-                keySkillslist.Add("SQL");
-                keySkillslist.Add("Agile");
-                keySkillslist.Add("OOPs");
                 addkeySkills(keySkillslist);
 
                 // add the employer details
@@ -96,12 +91,13 @@ namespace ResumeDocumentParser
             {
                 foreach (var e in educationList)
                 {
-                    range.InsertAfter(e.Discipline + ", ");
+                    range.InsertAfter(e.Discipline);
                     range.Font.Bold = Convert.ToInt32(true);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                    range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
-                    range.InsertAfter(e.StartDate + " - " + e.EndDate);
-                    range.InsertAfter(", " + e.Percentage.ToString() + " " + (e.GradeType == "Percentage" ? "%" : e.GradeType));
+                    range.InsertAfter(String.IsNullOrEmpty(e.School) ?"": ", " + e.School);
+                    range.InsertAfter(String.IsNullOrEmpty(e.Place)?"":", " + e.Place);
+                    range.InsertAfter(", " + e.StartDate + " - " + e.EndDate);
+                    range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
                     //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
