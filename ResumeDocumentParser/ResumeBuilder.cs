@@ -46,11 +46,13 @@ namespace ResumeDocumentParser
                 addProfileDescription(_profile.Description);
 
                 // add Key skills and Activities
-                List<string> keySkillslist = new List<string>();
-                addkeySkills(keySkillslist);
+                if (!string.IsNullOrEmpty(_profile.KeySkills))
+                {
+                    var keySkillslist = _profile.KeySkills.Split(',').ToList();
+                    addkeySkills(keySkillslist);
+                }
 
                 // add the employer details
-                // /* need to handle for current company - todate   -- To do
                 addEmployers(_profile.Employers);
 
                 // add skills      
@@ -96,16 +98,16 @@ namespace ResumeDocumentParser
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter(String.IsNullOrEmpty(e.School) ?"": ", " + e.School);
                     range.InsertAfter(String.IsNullOrEmpty(e.Place)?"":", " + e.Place);
-                    range.InsertAfter(", " + e.StartDate + " - " + e.EndDate);
+                    range.InsertAfter(", From: " + e.StartDate + " - To: " + e.EndDate);
                     range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
                     //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
+                    range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
 
                 }
-                range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
-            }
+             }
 
         }
 
@@ -183,50 +185,50 @@ namespace ResumeDocumentParser
             var range = wordDoc.Bookmarks["TechnicalSkill"].Range;
             if (!string.IsNullOrEmpty(_profile.Technologies))
             {
-                range.InsertAfter("Technologies :");
+                range.InsertAfter("Technologies : ");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter(_profile.Technologies);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
-                range.InsertAfter("\r\n");
+                range.InsertAfter("\r\n");                
             }
 
             if (!string.IsNullOrEmpty(_profile.Specialization))
             {
-                range.InsertAfter("Specialization :");
+                range.InsertAfter("Specialization : ");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter(_profile.Specialization);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
-                range.InsertAfter("\r\n");
+                range.InsertAfter("\r\n");                
             }
             if (!string.IsNullOrEmpty(_profile.Platforms))
             {
-                range.InsertAfter("Platforms :");
+                range.InsertAfter("Platforms : ");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter(_profile.Platforms);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
-                range.InsertAfter("\r\n");
+                range.InsertAfter("\r\n");                
             }
 
         }
         private void addkeySkills(List<string> skills)
         {
             var range = wordDoc.Bookmarks["KeySkills"].Range;
-            range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-            for (int i = 0; i < skills.Count; ++i)
+            if (skills != null)
             {
-                range.InsertAfter(skills[i]);
-                range.InsertParagraphAfter();
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                for (int i = 0; i < skills.Count; ++i)
+                {
+                    range.InsertAfter(skills[i]);
+                    range.InsertParagraphAfter();
+                }
+                range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
             }
-            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
         }
         private void addProfileName(string name)
         {

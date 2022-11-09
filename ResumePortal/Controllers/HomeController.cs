@@ -21,6 +21,7 @@ namespace ResumePortal.Controllers
         {
             Profile profile = new Profile();
             profile.FirstName = resumePortalModel.FirstName;
+            profile.MiddleName = resumePortalModel.MiddleName;
             profile.LastName = resumePortalModel.LastName;
             profile.Designation = resumePortalModel.Designation;
             if (!string.IsNullOrEmpty(resumePortalModel.EducationInfo))
@@ -31,6 +32,7 @@ namespace ResumePortal.Controllers
             profile.Platforms = resumePortalModel.Platforms;
             profile.Specialization = resumePortalModel.Specialization;
             profile.Technologies = resumePortalModel.Technologies;
+            profile.KeySkills = resumePortalModel.KeySkills;
 
             if (!string.IsNullOrEmpty(resumePortalModel.EmploymentInfo))
                 profile.Employers = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Employer>>(resumePortalModel.EmploymentInfo);
