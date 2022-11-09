@@ -32,12 +32,13 @@ namespace ResumePortal.Controllers
             profile.Specialization = resumePortalModel.Specialization;
             profile.Technologies = resumePortalModel.Technologies;
 
-
+            if (!string.IsNullOrEmpty(resumePortalModel.EmploymentInfo))
+                profile.Employers = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Employer>>(resumePortalModel.EmploymentInfo);
 
             ResumeBuilder resumeBuilder = new ResumeBuilder(profile);
             FileStream fs = resumeBuilder.createResume();
             return new FileStreamResult(fs, "application/vnd.ms-word")
-                {
+            {
                 FileDownloadName = profile.FirstName + (profile.MiddleName ?? "") + (profile.LastName ?? "") + "_Resume.docx"
             };
             //return View("Index");

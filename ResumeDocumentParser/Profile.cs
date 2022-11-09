@@ -22,14 +22,15 @@ namespace ResumeDocumentParser
         public ICollection<Project> Projects { get; set; } = new ObservableCollection<Project>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
         public string ProfileImage { get; set; }
+        public string KeySkills { get; set; }
     }
 
     public class Employer
     {
         public string CompanyName { get; set; }
         public string Designation { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public string StartDate { get; set; }
+        public string EndDate { get; set; }
     }
 
     public class Project

@@ -31,23 +31,10 @@ namespace ResumePortal
         public string EducationInfo { get; set; }
         public string EmploymentInfo { get; set; }
         public string ProjectInfo { get; set; }
-        public ICollection<Experience> Experience { get; set; } = new ObservableCollection<Experience>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
         public string ProfileImage { get; set; }
         public string Description { get; set; }
-    }
-
-    public class Experience
-    {
-        public Experience()
-        {
-            Projects = new ObservableCollection<Project>();
-        }
-        public string CompanyName { get; set; }
-        public string Designation { get; set; }
-        public DateTime FromDate { get; set; }
-        public DateTime ToDate { get; set; }
-        public ICollection<Project> Projects { get; set; }
+        public string KeySkills { get; set; }
     }
 
     public class Project

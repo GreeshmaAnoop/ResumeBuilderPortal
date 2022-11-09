@@ -33,13 +33,13 @@ namespace ResumeDocumentParser
             try
             {
                 object missing = System.Reflection.Missing.Value;
-                              
+
                 // add the profile photo  -- Todo
                 if (!string.IsNullOrEmpty(_profile.ProfileImage))
                     addProfilePhoto(_profile.ProfileImage);
 
                 // add the profile Name
-                addProfileName(_profile.FirstName + " " + ((_profile.MiddleName +" ")?? "")+ (_profile.LastName??""));
+                addProfileName(_profile.FirstName + " " + ((_profile.MiddleName + " ") ?? "") + (_profile.LastName ?? ""));
                 // add the Role name
                 addRoleName(_profile.Designation);
                 // add profile Description
@@ -101,7 +101,7 @@ namespace ResumeDocumentParser
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
                     range.InsertAfter(e.StartDate + " - " + e.EndDate);
-                    range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
+                    range.InsertAfter(", " + e.Percentage.ToString() + " " + (e.GradeType == "Percentage" ? "%" : e.GradeType));
                     //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
@@ -121,14 +121,14 @@ namespace ResumeDocumentParser
                 {
                     range.InsertAfter(emp.CompanyName);
                     range.Font.Bold = Convert.ToInt32(true);
-                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.Collapse(WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
                     range.InsertAfter(emp.Designation + "\r\n");
-                    range.InsertAfter(emp.StartDate.ToString("MMM") + " " + emp.StartDate.ToString("yyyy") + " - " + emp.EndDate.ToString("MMM") + " " + emp.EndDate.ToString("yyyy"));
+                    range.InsertAfter(emp.StartDate + " - " + emp.EndDate);
                     range.Font.Bold = Convert.ToInt32(false);
-                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.Collapse(WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
-                    
+
                 }
 
         }
@@ -186,7 +186,7 @@ namespace ResumeDocumentParser
         {
             var range = wordDoc.Bookmarks["TechnicalSkill"].Range;
             if (!string.IsNullOrEmpty(_profile.Technologies))
-            {                
+            {
                 range.InsertAfter("Technologies :");
                 range.Font.Bold = Convert.ToInt32(true);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
@@ -266,10 +266,10 @@ namespace ResumeDocumentParser
 
         private void InitializeWordObjects(string template)
         {
-           
+
 
         }
-       
+
 
     }
 }
