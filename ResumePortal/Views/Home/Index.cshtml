@@ -26,7 +26,7 @@
                                         </svg>
                                     </button>
                                     @Html.HiddenFor(mode => Model.ProfileImage, new { @id = "hdnProfileImage" })
-                                    @*<small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>*@
+                                    <small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>
                                 </div>
                             </div>
                             <div class="col-md-10 row">
@@ -91,7 +91,7 @@
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtCompany1" class="form-label">Organization:</label>
-                                                <input type="text" id="txtCompany1" class="form-control" onblur="getCompany1(1)" />
+                                                <input type="text" id="txtCompany1" class="form-control" onblur="getCompany(1)" />
                                             </div>
                                         </td>
                                         <td class="col-md-3">

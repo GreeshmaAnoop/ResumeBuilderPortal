@@ -104,8 +104,8 @@ function removeEducationRow(serial) {
 }
 
 function addEmploymentRow(index) {
-    var count = $('#tblEmployement tr').length - 1;
-    $("#tbdEducation").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="geCompany(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onblur="getEmploymentStartDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onblur="getEmploymentEndDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()"></div></td></tr>');
+    var count = $('#tblEmployement tr').length;
+    $("#tbdEmployement").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="getCompany(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onblur="getEmploymentStartDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onblur="getEmploymentEndDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEmploymentRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
     employmentInfo.push({ company: "", designation: "", startdate: "", enddate: "" });
     $("#employmentdata").val(JSON.stringify(educationInfo));
 
@@ -194,9 +194,9 @@ function getProjectName(serial) {
 
 }
 
-function getDesignation(serial) {
+//function getDesignation(serial) {
 
-}
+//}
 
 function getOrganization(serial) {
 
