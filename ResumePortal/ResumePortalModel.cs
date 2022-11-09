@@ -70,7 +70,7 @@ namespace ResumePortal
         public string Place { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public int Percentage { get; set; }
+        public float Percentage { get; set; }
         public string GradeType { get; set; }
     }
 }

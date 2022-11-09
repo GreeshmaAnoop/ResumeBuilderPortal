@@ -33,6 +33,7 @@ namespace ResumePortal.Controllers
             profile.Technologies = resumePortalModel.Technologies;
 
 
+
             ResumeBuilder resumeBuilder = new ResumeBuilder(profile);
             FileStream fs = resumeBuilder.createResume();
             return new FileStreamResult(fs, "application/vnd.ms-word")

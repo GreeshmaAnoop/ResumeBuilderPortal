@@ -23,7 +23,7 @@ namespace ResumeDocumentParser
             _profile = profile;
 
             // InitializeWordObjects
-            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = true };
+            wordApp = new Microsoft.Office.Interop.Word.Application { Visible = false };
             //Creating new word document based on the template.
             wordDoc = wordApp.Documents.Add(_resumeTemplate);
         }
@@ -39,7 +39,7 @@ namespace ResumeDocumentParser
                     addProfilePhoto(_profile.ProfileImage);
 
                 // add the profile Name
-                addProfileName(_profile.FirstName + " " + _profile.LastName);
+                addProfileName(_profile.FirstName + " " + ((_profile.MiddleName +" ")?? "")+ (_profile.LastName??""));
                 // add the Role name
                 addRoleName(_profile.Designation);
                 // add profile Description
@@ -66,9 +66,10 @@ namespace ResumeDocumentParser
 
                 // add Education 
                 addEducationDetails(_profile.EducationDetails);
-                
+
                 // save the doc file
-                string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
+                //string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
+                string fileName = "ResumeDoc";
                 string outputFile = AppDomain.CurrentDomain.BaseDirectory + fileName + ".docx";
                 wordDoc.SaveAs(FileName: outputFile);
 
@@ -79,6 +80,7 @@ namespace ResumeDocumentParser
 
                 // convert to stream and return it
                 FileStream stream = new FileStream((string)outputFile, FileMode.Open);
+                //File.Delete(outputFile);
                 return stream;
             }
             catch (Exception ex)
@@ -90,21 +92,24 @@ namespace ResumeDocumentParser
         private void addEducationDetails(ICollection<Education> educationList)
         {
             var range = wordDoc.Bookmarks["Education"].Range;
-            foreach (var e in educationList)
+            if (educationList != null)
             {
-                range.InsertAfter(e.Discipline + ", ");
-                range.Font.Bold = Convert.ToInt32(true);
-                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
-                range.InsertAfter(e.StartDate + " - " + e.EndDate + ", " + e.Percentage);
-                //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
-                range.InsertAfter(e.StartDate + " - " + e.EndDate);
-                range.Font.Bold = Convert.ToInt32(false);
-                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");
+                foreach (var e in educationList)
+                {
+                    range.InsertAfter(e.Discipline + ", ");
+                    range.Font.Bold = Convert.ToInt32(true);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter((e.School ?? "") + ((", " + e.Place) ?? "") + " , ");
+                    range.InsertAfter(e.StartDate + " - " + e.EndDate);
+                    range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
+                    //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
+                    range.Font.Bold = Convert.ToInt32(false);
+                    range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
 
+                }
+                range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
             }
-            range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
 
         }
 
@@ -123,7 +128,7 @@ namespace ResumeDocumentParser
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
-                    range.InsertAfter("\r\n");
+                    
                 }
 
         }
@@ -243,6 +248,7 @@ namespace ResumeDocumentParser
         }
         private void addProfilePhoto(string profileImageBase64)
         {
+            var tempPhoto = AppDomain.CurrentDomain.BaseDirectory + "test.png";
             var bytes = Convert.FromBase64String(profileImageBase64);
             using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "test.png", FileMode.Create))
             {
@@ -251,8 +257,8 @@ namespace ResumeDocumentParser
 
             }
 
-            wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(AppDomain.CurrentDomain.BaseDirectory + "test.png", false, true);
-
+            wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(tempPhoto, false, true);
+            File.Delete(tempPhoto);
             //var shape = wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(@"C:\Users\GREESHMA\Downloads\Picture1.png", false, true);
             //shape.Width = 100;
             //shape.Height = 100;
