@@ -26,10 +26,10 @@ namespace ResumeDocumentParser
 
     public class Certification
     {
-        public string CertificationInfo { get; set; }
-        public string IssuedBy { get; set; }
+        public string Description { get; set; }
+        public string Issuer { get; set; }
         public string ValidFrom { get; set; }
-        public string ValidTo { get; set; }
+        public string ValidThru { get; set; }
     }
 
     public class Employer

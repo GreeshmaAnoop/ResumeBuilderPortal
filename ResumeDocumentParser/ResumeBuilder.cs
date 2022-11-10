@@ -39,7 +39,7 @@ namespace ResumeDocumentParser
                     addProfilePhoto(_profile.ProfileImage);
 
                 // add the profile Name
-                addProfileName(_profile.FirstName + " " + (string.IsNullOrEmpty(_profile.MiddleName)?"":(_profile.MiddleName + " ")) + _profile.LastName);
+                addProfileName(_profile.FirstName + " " + (string.IsNullOrEmpty(_profile.MiddleName) ? "" : (_profile.MiddleName + " ")) + _profile.LastName);
                 // add the Role name
                 addRoleName(_profile.Designation);
                 // add profile Description
@@ -64,8 +64,8 @@ namespace ResumeDocumentParser
                 // add Education 
                 addEducationDetails(_profile.EducationDetails);
 
-                if(_profile.Certifications!=null)
-                addCertifications(_profile.Certifications);
+                if (_profile.Certifications != null)
+                    addCertifications(_profile.Certifications);
 
                 // save the doc file
                 //string fileName = _profile.FirstName + (_profile.MiddleName ?? "") + (_profile.LastName ?? "") + "_Resume";
@@ -75,7 +75,7 @@ namespace ResumeDocumentParser
 
                 // quit word 
                 wordDoc.Close(ref missing, ref missing, ref missing);
-                wordApp.Quit(ref missing, ref missing, ref missing);                
+                wordApp.Quit(ref missing, ref missing, ref missing);
 
                 // convert to stream and return it
                 FileStream stream = new FileStream((string)outputFile, FileMode.Open);
@@ -91,7 +91,7 @@ namespace ResumeDocumentParser
         private void addCertifications(ICollection<Certification> certifications)
         {
             var range = wordDoc.Bookmarks["Certification"].Range;
-            if (certifications != null)                
+            if (certifications != null)
             {
 
                 range.InsertAfter("Certification:");
@@ -99,16 +99,15 @@ namespace ResumeDocumentParser
                 range.Font.Size = 12;
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter("\r\n");
-                foreach (var c in certifications)
+                foreach (var certificate in certifications)
                 {
-                    range.InsertAfter(c.CertificationInfo);
-                    range.InsertAfter(String.IsNullOrEmpty(c.IssuedBy) ? "," : (", " + c.IssuedBy + ", "));
-                    range.InsertAfter("Validity: " + c.ValidFrom + " - " + c.ValidTo);
+                    range.InsertAfter(certificate.Description);
+                    range.InsertAfter(String.IsNullOrEmpty(certificate.Issuer) ? "," : (", " + certificate.Issuer + ", "));
+                    range.InsertAfter("Validity: " + certificate.ValidFrom + " - " + certificate.ValidThru);
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
                     range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
-
                 }
             }
         }
@@ -123,10 +122,10 @@ namespace ResumeDocumentParser
                     range.InsertAfter(e.Discipline);
                     range.Font.Bold = Convert.ToInt32(true);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                    range.InsertAfter(String.IsNullOrEmpty(e.School) ?"": ", " + e.School);
-                    range.InsertAfter(String.IsNullOrEmpty(e.Place)?"":", " + e.Place);
+                    range.InsertAfter(String.IsNullOrEmpty(e.School) ? "" : ", " + e.School);
+                    range.InsertAfter(String.IsNullOrEmpty(e.Place) ? "" : ", " + e.Place);
                     range.InsertAfter(", From: " + e.StartDate + " - To: " + e.EndDate);
-                    range.InsertAfter(", " + e.Percentage.ToString() + " "+ (e.GradeType == "Percentage" ? "%" : e.GradeType));                    
+                    range.InsertAfter(", " + e.Percentage.ToString() + " " + (e.GradeType == "Percentage" ? "%" : e.GradeType));
                     //range.InsertAfter(e.StartDate.ToString("MMM") + " " + e.StartDate.ToString("yyyy") + " - " + e.EndDate.ToString("MMM") + " " + e.End.ToString("yyyy"));
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
@@ -134,8 +133,7 @@ namespace ResumeDocumentParser
                     range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
 
                 }
-             }
-
+            }
         }
 
         private void addEmployers(ICollection<Employer> employerslist)
@@ -209,6 +207,7 @@ namespace ResumeDocumentParser
 
             }
         }
+
         private void addSkills()
         {
             var range = wordDoc.Bookmarks["TechnicalSkill"].Range;
@@ -220,7 +219,7 @@ namespace ResumeDocumentParser
                 range.InsertAfter(_profile.Technologies);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");                
+                range.InsertAfter("\r\n");
             }
             if (!string.IsNullOrEmpty(_profile.Specialization))
             {
@@ -230,7 +229,7 @@ namespace ResumeDocumentParser
                 range.InsertAfter(_profile.Specialization);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");                
+                range.InsertAfter("\r\n");
             }
             if (!string.IsNullOrEmpty(_profile.Platforms))
             {
@@ -240,10 +239,11 @@ namespace ResumeDocumentParser
                 range.InsertAfter(_profile.Platforms);
                 range.Font.Bold = Convert.ToInt32(false);
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
-                range.InsertAfter("\r\n");                
+                range.InsertAfter("\r\n");
             }
 
         }
+
         private void addkeySkills(List<string> skills)
         {
             var range = wordDoc.Bookmarks["KeySkills"].Range;
@@ -258,23 +258,27 @@ namespace ResumeDocumentParser
                 range.ListFormat.ApplyBulletDefault(Microsoft.Office.Interop.Word.WdDefaultListBehavior.wdWord10ListBehavior);
             }
         }
+
         private void addProfileName(string name)
         {
             wordDoc.Bookmarks["Name"].Range.Text = name;
         }
+
         private void addRoleName(string role)
         {
             wordDoc.Bookmarks["RoleTitle"].Range.Text = role;
         }
+
         private void addProfileDescription(string description)
         {
             wordDoc.Bookmarks["Description"].Range.Text = description;
         }
+
         private void addProfilePhoto(string profileImageBase64)
         {
-            var tempPhoto = AppDomain.CurrentDomain.BaseDirectory + _profile.FirstName+_profile.LastName+".png";
+            var tempPhoto = AppDomain.CurrentDomain.BaseDirectory + _profile.FirstName + _profile.LastName + ".png";
             var bytes = Convert.FromBase64String(profileImageBase64);
-            using (var imageFile = new FileStream(AppDomain.CurrentDomain.BaseDirectory + "test.png", FileMode.Create))
+            using (var imageFile = new FileStream(tempPhoto, FileMode.Create))
             {
                 imageFile.Write(bytes, 0, bytes.Length);
                 imageFile.Flush();
@@ -283,9 +287,6 @@ namespace ResumeDocumentParser
 
             wordDoc.Bookmarks["Photo"].Range.InlineShapes.AddPicture(tempPhoto, false, true);
             File.Delete(tempPhoto);
-            
         }
-
-
     }
 }

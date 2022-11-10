@@ -31,6 +31,7 @@ namespace ResumePortal
         public string EducationInfo { get; set; }
         public string EmploymentInfo { get; set; }
         public string ProjectInfo { get; set; }
+        public string CertificationInfo { get; set; }
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
         public string ProfileImage { get; set; }
         public string Description { get; set; }

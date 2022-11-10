@@ -276,15 +276,15 @@
                     <div class="accordion-body">
                         <div class="col-md-12 row">
                             <div class="col-md-4 mt-3">
-                                <label for="txtTechnologies" class="form-label">Technologies</label>
+                                <label for="txtTechnologies" class="form-label">Technologies;</label>
                                 @Html.TextAreaFor(model => model.Technologies, new { @class = "form-control", @id = "txtTechnologies" })
                             </div>
                             <div class="col-md-4 mt-3">
-                                <label for="txtPlatforms" class="form-label">Platforms</label>
+                                <label for="txtPlatforms" class="form-label">Platforms;</label>
                                 @Html.TextAreaFor(model => model.Platforms, new { @class = "form-control", @id = "txtPlatforms" })
                             </div>
                             <div class="col-md-4 mt-3">
-                                <label for="txtSpecialization" class="form-label">Specializations</label>
+                                <label for="txtSpecialization" class="form-label">Specializations;</label>
                                 @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization" })
                             </div>
                         </div>
@@ -300,12 +300,43 @@
                 </h2>
                 <div id="collapseCertification" class="accordion-collapse collapse" aria-labelledby="headingCertification">
                     <div class="accordion-body">
-                        <div class="col-md-12 row">
-                            <div class="col-md-12 mt-3">
-                                <label for="txtCertification" class="form-label">Certifications</label>
-                                @Html.TextAreaFor(model => model.Certifications, new { @class = "form-control", @id = "txtCertification" })
-                            </div>
-                        </div>
+                        @Html.HiddenFor(model => model.CertificationInfo, new { @id = "certificationdata" })
+                        <table id="tblCertification" class="col-md-12 row">
+                            <tbody id="tbdCertification">
+                                <tr id="certificatiorow1" class="col-md-12 row">
+                                    <td class="col-md-3 mt-3">
+                                        <div>
+                                            <label for="txtCertification1" class="form-label">Certification Summary:</label>
+                                            <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" />
+                                        </div>
+                                    </td>
+                                    <td class="col-md-3 mt-3">
+                                        <div>
+                                            <label for="txtIssuingAuthority1" class="form-label">Issuing Authority:</label>
+                                            <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" />
+                                        </div>
+                                    </td>
+                                    <td class="col-md-2 mt-3">
+                                        <div>
+                                            <label for="txtCertificationValidFrom1" class="form-label">Valid From:</label>
+                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onblur="getCertificationValidFrom(1)" />
+                                        </div>
+                                    </td>
+                                    <td class="col-md-2 mt-3">
+                                        <div>
+                                            <label for="txtCertificationValidThru1" class="form-label">Valid Thru:</label>
+                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onblur="getCertificationValidThru(1)" />
+                                        </div>
+                                    </td>
+                                    <td class="col-md-2 mt-3">
+                                        <div>
+                                            <br />
+                                            <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addCertificationRow()" />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

@@ -1,12 +1,14 @@
 ﻿var educationInfo = [];
 var projectInfo = [];
 var employmentInfo = [];
+var certificationInfo = [];
 $(document).ready(function () {
     $('.cropme').simpleCropper();
     $("#txtdob").datepicker();
     educationInfo.push({ discipline: "", school: "", startdate: "", enddate: "", gradetype: "", percentage: "" });
-    employmentInfo.push({ company: "", designation: "", startdate: "", enddate: "" });
+    employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
     projectInfo.push({ name: "", startDate: "", endDate: "", description: "", responsibilities: "", technologies: "" });
+    certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
     $('.datepicker').datepicker({
         changeMonth: true,
         changeYear: true,
@@ -121,7 +123,7 @@ function removeEducationRow(serial) {
 function addEmploymentRow(index) {
     var count = $('#tblEmployement tr').length;
     $("#tbdEmployement").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="getCompany(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onblur="getEmploymentStartDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onblur="getEmploymentEndDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEmploymentRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
-    employmentInfo.push({ company: "", designation: "", startdate: "", enddate: "" });
+    employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
     $("#employmentdata").val(JSON.stringify(educationInfo));
 
     $('#txtCompanyStartDate' + (count + 1)).datepicker({
@@ -157,7 +159,7 @@ function removeEmploymentRow(serial) {
 
 function getCompany(serial) {
     let company = $("#txtCompany" + serial).val();
-    employmentInfo[serial - 1].company = company;
+    employmentInfo[serial - 1].companyName = company;
     $("#employmentdata").val(JSON.stringify(employmentInfo));
 }
 
@@ -252,7 +254,69 @@ function getRole(serial) {
     projectInfo[serial - 1].responsibilities = responsibilities;
     $("#projectdata").val(JSON.stringify(projectInfo));
 }
+//***Project details End***//
 
+//***Certification details Start***//
+function addCertificationRow(index) {
+    var count = $('#tblCertification tr').length;
+    $("#tbdCertification").append('<tr id="certificatiorow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3 mt-3"><div><label for="txtCertification' + (count + 1) + '" class="form-label">Certification Summary:</label><input type="text" id="txtCertification' + (count + 1) + '" class="form-control" onblur="getCertification(' + (count + 1) + ')"></div></td><td class="col-md-3 mt-3"><div><label for="txtIssuingAuthority' + (count + 1) + '" class="form-label">Issuing Authority:</label><input type="text" id="txtIssuingAuthority' + (count + 1) + '" class="form-control" onblur="getCertificationIssuer(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidFrom' + (count + 1) + '" class="form-label">Valid From:</label><input type="text" id="txtCertificationValidFrom' + (count + 1) + '" class="form-control datepicker" onblur="getCertificationValidFrom(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidThru' + (count + 1) + '" class="form-label">Valid Thru:</label><input type="text" id="txtCertificationValidThru' + (count + 1) + '" class="form-control datepicker" onblur="getCertificationValidThru(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addCertificationRow(' + (count + 1) + ')">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeCertificationRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
+    certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
+    $("#certificationdata").val(JSON.stringify(certificationInfo));
 
+    $('#txtCertificationValidFrom' + (count + 1)).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        showButtonPanel: true,
+        dateFormat: 'M yy',
+        onClose: function (dateText, inst) {
+            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+            $(this).datepicker('setDate', new Date(year, month, 1));
+        }
+    });
+
+    $('#txtCertificationValidThru' + (count + 1)).datepicker({
+        changeMonth: true,
+        changeYear: true,
+        showButtonPanel: true,
+        dateFormat: 'M yy',
+        onClose: function (dateText, inst) {
+            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
+            $(this).datepicker('setDate', new Date(year, month, 1));
+        }
+    });
+}
+
+function removeCertificationRow(serial) {
+    certificationInfo.splice(serial - 1);
+    $("#certificationdata").val(JSON.stringify(certificationInfo));
+    document.getElementById("emprow" + serial).remove();
+}
+
+function getCertification(serial) {
+    let description = $("#txtCertification" + serial).val();
+    certificationInfo[serial - 1].description = description;
+    $("#certificationdata").val(JSON.stringify(certificationInfo));
+}
+
+function getCertificationIssuer(serial) {
+    let issuer = $("#txtIssuingAuthority" + serial).val();
+    certificationInfo[serial - 1].issuer = issuer;
+    $("#certificationdata").val(JSON.stringify(certificationInfo));
+}
+
+function getCertificationValidFrom(serial) {
+    let from = $("#txtCertificationValidFrom" + serial).val();
+    certificationInfo[serial - 1].validFrom = from;
+    $("#certificationdata").val(JSON.stringify(certificationInfo));
+}
+
+function getCertificationValidThru(serial) {
+    let to = $("#txtCertificationValidThru" + serial).val();
+    certificationInfo[serial - 1].validThru = to;
+    $("#employmentdata").val(JSON.stringify(certificationInfo));
+}
+//***Certification details End***//
 
 
