@@ -4,12 +4,11 @@ namespace ResumeDocumentParser
 {
     public class Profile
     {
-        public string FirstName { get; set; }
-
-        public string MiddleName { get; set; }
-        public string LastName { get; set; }
-        public string CompanyEmail { get; set; }
-        public string Designation { get; set; }
+        public string? FirstName { get; set; }
+        public string? MiddleName { get; set; }
+        public string? LastName { get; set; }
+        public string? CompanyEmail { get; set; }
+        public string? Designation { get; set; }
         public string Description { get; set; }
         public bool Gender { get; set; }
         public string City { get; set; }
@@ -17,12 +16,20 @@ namespace ResumeDocumentParser
         public string Technologies { get; set; }
         public string Platforms { get; set; }
         public string Specialization { get; set; }
-        public string Certifications { get; set; }
         public ICollection<Employer> Employers { get; set; } = new ObservableCollection<Employer>();
         public ICollection<Project> Projects { get; set; } = new ObservableCollection<Project>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
-        public string ProfileImage { get; set; }
+        public string? ProfileImage { get; set; }
         public string KeySkills { get; set; }
+        public ICollection<Certification> Certifications { get; set; } = new ObservableCollection<Certification>();
+    }
+
+    public class Certification
+    {
+        public string CertificationInfo { get; set; }
+        public string IssuedBy { get; set; }
+        public string ValidFrom { get; set; }
+        public string ValidTo { get; set; }
     }
 
     public class Employer
