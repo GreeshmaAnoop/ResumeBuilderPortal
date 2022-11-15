@@ -9,28 +9,8 @@ $(document).ready(function () {
     employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
     projectInfo.push({ name: "", startDate: "", endDate: "", description: "", responsibilities: "", technologies: "" });
     certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
-    $('.datepicker').datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
-    $('.datepicker').datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('.datepicker').datepicker();
+    $('.datepicker').datepicker();
 });
 
 function submitForm() {
@@ -39,8 +19,26 @@ function submitForm() {
     // but duplicate names are possible in HTML
     // Therefore to work around the issue, enforce the correct index
     var frm = document.getElementById('resumeForm');
-    frm.submit(); // Submit the form
-    frm.reset();  // Reset all form data
+    // Fetch all the forms we want to apply custom Bootstrap validation styles to
+    var forms = document.querySelectorAll('.needs-validation');
+
+    // Loop over them and prevent submission
+    Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                else {
+                    frm.submit();
+                    frm.reset();
+                }
+                form.classList.add('was-validated')
+            }, false)
+        });
+    //frm.submit(); // Submit the form
+    //frm.reset();  // Reset all form data
     //return false; // Prevent page refresh
 }
 
@@ -83,33 +81,13 @@ function getGrade(serial) {
 
 function addEducationRow(index) {
     var count = $('#tblEducation tr').length - 1;
-    $("#tbdEducation").append('<tr id="rowid' + (count + 1) + '" class="col-md-12 row"><td class="col-md-2 mt-3"><div><input type="hidden" id="hdnRowSerial" class="hdnRowSerial" value="' + (count + 1) + '"> <input type="text" id="txtEducation' + (count + 1) + '" class="form-control " onblur="getEducation(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><input type="text" id="txtSchool' + (count + 1) + '" class="form-control " onblur="getSchool(' + (count + 1) + ')"></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div><input type="text" id="txtStartMonth' + (count + 1) + '" class="form-control  datepicker" onblur="getStartDate(' + (count + 1) + ')"></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div><input type="text" id="txtEndMonth' + (count + 1) + '" class="form-control  datepicker" onblur="getEndDate(' + (count + 1) + ')"></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div class="form-group"><select name="cars" id="ddlGradeType' + (count + 1) + '" class="form-control" onchange="getGrade(' + (count + 1) + ')"><option value="">--Select--</option><option value="CGPA">CGPA</option><option value="Percentage">Percentage</option><option value="Grade">Grade</option></select></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div><input type="text" id="txtPrecentage' + (count + 1) + '" class="form-control " onblur="getPercetange(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><input type="button" value="Add" class="btn btn-primary" style="float: left;" onclick="addEducationRow(' + (count + 1) + ')">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEducationRow(' + (count + 1) + ')"></div></td></tr>');
+    $("#tbdEducation").append('<tr id="rowid' + (count + 1) + '" class="col-md-12 row"><td class="col-md-2 mt-3"><div><input type="hidden" id="hdnRowSerial" class="hdnRowSerial" value="' + (count + 1) + '"> <input type="text" id="txtEducation' + (count + 1) + '" class="form-control " onblur="getEducation(' + (count + 1) + ')" required></div></td><td class="col-md-2 mt-3"><div><input type="text" id="txtSchool' + (count + 1) + '" class="form-control " onblur="getSchool(' + (count + 1) + ')" required></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div><input type="text" id="txtStartMonth' + (count + 1) + '" class="form-control  datepicker" onchange="getStartDate(' + (count + 1) + ')"></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%" required><div><input type="text" id="txtEndMonth' + (count + 1) + '" class="form-control  datepicker" onchange="getEndDate(' + (count + 1) + ')" required></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div class="form-group"><select name="cars" id="ddlGradeType' + (count + 1) + '" class="form-control" onchange="getGrade(' + (count + 1) + ')"><option value="">--Select--</option><option value="CGPA">CGPA</option><option value="Percentage">Percentage</option><option value="Grade">Grade</option></select></div></td><td class="col-md-1 mt-3" style="width: 12.499999995%"><div><input type="text" id="txtPrecentage' + (count + 1) + '" class="form-control " onblur="getPercetange(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><input type="button" value="Add" class="btn btn-primary" style="float: left;" onclick="addEducationRow(' + (count + 1) + ')">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEducationRow(' + (count + 1) + ')"></div></td></tr>');
     educationInfo.push({ discipline: "", school: "", startdate: "", enddate: "", gradetype: "", percentage: "" });
     $("#educationdata").val(JSON.stringify(educationInfo));
 
-    $('#txtStartMonth' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtStartMonth' + (count + 1)).datepicker();
 
-    $('#txtEndMonth' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtEndMonth' + (count + 1)).datepicker();
 }
 
 function removeEducationRow(serial) {
@@ -122,33 +100,13 @@ function removeEducationRow(serial) {
 //***Employment details Start***//
 function addEmploymentRow(index) {
     var count = $('#tblEmployement tr').length;
-    $("#tbdEmployement").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="getCompany(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onblur="getEmploymentStartDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onblur="getEmploymentEndDate(' + (count + 1) + ')"></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEmploymentRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
+    $("#tbdEmployement").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="getCompany(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onchange="getEmploymentStartDate(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onchange="getEmploymentEndDate(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEmploymentRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
     employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
     $("#employmentdata").val(JSON.stringify(educationInfo));
 
-    $('#txtCompanyStartDate' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtCompanyStartDate' + (count + 1)).datepicker();
 
-    $('#txtCompanyEndDate' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtCompanyEndDate' + (count + 1)).datepicker();
 }
 
 function removeEmploymentRow(serial) {
@@ -185,31 +143,11 @@ function getEmploymentEndDate(serial) {
 //***Project details Start***//
 function addProjectRow() {
     var count = ($('#tblProject tr').length) / 2;
-    $("#tbdProject").append('<tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtProjectName' + (count + 1) + '" class="form-label">Project Name:</label><input type="text" id="txtProjectName' + (count + 1) + '" class="form-control" onblur="getProjectName(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtProjectStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtProjectStartDate' + (count + 1) + '" class="form-control" onblur="getProjectStartDate(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><label for="txtProjectEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtProjectEndDate' + (count + 1) + '" class="form-control" onblur="getProjectEndDate(' + (count + 1) + ')"></div></td><td class="col-md-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addProjectRow(' + (count + 1) + ')"><input type="button" value="Remove" id="btnoptions" style="margin-top: 0.5rem !important;" class="btn btn-primary" onclick="removeProjectRow(' + (count + 1) + ')" /></div></td></tr><tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-4"><div><label for="txtProjectDescription' + (count + 1) + '" class="form-label">Project Description:</label><textarea class="form-control rounded-0" id="txtProjectDescription' + (count + 1) + '" onblur="getProjectDescription(' + (count + 1) + ')"></textarea></div></td><td class="col-md-4"><div><label for="txtRoles' + (count + 1) + '" class="form-label">Roles & responsibilities:</label><textarea class="form-control rounded-0" id="txtRoles' + (count + 1) + '" onblur="getRole(' + (count + 1) + ')"></textarea></div></td><td class="col-md-4"><div><label for="txtProjectTechnologies' + (count + 1) + '" class="form-label">Technologies:</label><textarea class="form-control rounded-0" id="txtProjectTechnologies' + (count + 1) + '" onblur="getprojectTechnologies(' + (count + 1) + ')"></textarea></div></td></tr>');
+    $("#tbdProject").append('<tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtProjectName' + (count + 1) + '" class="form-label">Project Name:</label><input type="text" id="txtProjectName' + (count + 1) + '" class="form-control" onblur="getProjectName(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtProjectStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtProjectStartDate' + (count + 1) + '" class="form-control" onchange="getProjectStartDate(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtProjectEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtProjectEndDate' + (count + 1) + '" class="form-control" onchange="getProjectEndDate(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addProjectRow(' + (count + 1) + ')"><input type="button" value="Remove" id="btnoptions" style="margin-top: 0.5rem !important;" class="btn btn-primary" onclick="removeProjectRow(' + (count + 1) + ')" /></div></td></tr><tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-4"><div><label for="txtProjectDescription' + (count + 1) + '" class="form-label">Project Description:</label><textarea class="form-control rounded-0" id="txtProjectDescription' + (count + 1) + '" onblur="getProjectDescription(' + (count + 1) + ')" required></textarea></div></td><td class="col-md-4"><div><label for="txtRoles' + (count + 1) + '" class="form-label">Roles & responsibilities:</label><textarea class="form-control rounded-0" id="txtRoles' + (count + 1) + '" onblur="getRole(' + (count + 1) + ')" required></textarea></div></td><td class="col-md-4"><div><label for="txtProjectTechnologies' + (count + 1) + '" class="form-label">Technologies:</label><textarea class="form-control rounded-0" id="txtProjectTechnologies' + (count + 1) + '" onblur="getprojectTechnologies(' + (count + 1) + ')" required></textarea></div></td></tr>');
     projectInfo.push({ name: "", startDate: "", endDate: "", description: "", responsibilities: "", technologies: "" });
     $("#emploementdata").val(projectInfo);
-    $('#txtProjectStartDate' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
-    $('#txtProjectEndDate' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtProjectStartDate' + (count + 1)).datepicker();
+    $('#txtProjectEndDate' + (count + 1)).datepicker();
 }
 
 function removeProjectRow(serial) {
@@ -259,39 +197,19 @@ function getRole(serial) {
 //***Certification details Start***//
 function addCertificationRow(index) {
     var count = $('#tblCertification tr').length;
-    $("#tbdCertification").append('<tr id="certificatiorow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3 mt-3"><div><label for="txtCertification' + (count + 1) + '" class="form-label">Certification Summary:</label><input type="text" id="txtCertification' + (count + 1) + '" class="form-control" onblur="getCertification(' + (count + 1) + ')"></div></td><td class="col-md-3 mt-3"><div><label for="txtIssuingAuthority' + (count + 1) + '" class="form-label">Issuing Authority:</label><input type="text" id="txtIssuingAuthority' + (count + 1) + '" class="form-control" onblur="getCertificationIssuer(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidFrom' + (count + 1) + '" class="form-label">Valid From:</label><input type="text" id="txtCertificationValidFrom' + (count + 1) + '" class="form-control datepicker" onblur="getCertificationValidFrom(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidThru' + (count + 1) + '" class="form-label">Valid Thru:</label><input type="text" id="txtCertificationValidThru' + (count + 1) + '" class="form-control datepicker" onblur="getCertificationValidThru(' + (count + 1) + ')"></div></td><td class="col-md-2 mt-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addCertificationRow(' + (count + 1) + ')">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeCertificationRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
+    $("#tbdCertification").append('<tr id="certificatiorow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3 mt-3"><div><label for="txtCertification' + (count + 1) + '" class="form-label">Certification Summary:</label><input type="text" id="txtCertification' + (count + 1) + '" class="form-control" onblur="getCertification(' + (count + 1) + ')" required></div></td><td class="col-md-3 mt-3"><div><label for="txtIssuingAuthority' + (count + 1) + '" class="form-label">Issuing Authority:</label><input type="text" id="txtIssuingAuthority' + (count + 1) + '" class="form-control" onblur="getCertificationIssuer(' + (count + 1) + ')" required></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidFrom' + (count + 1) + '" class="form-label">Valid From:</label><input type="text" id="txtCertificationValidFrom' + (count + 1) + '" class="form-control datepicker" onchange="getCertificationValidFrom(' + (count + 1) + ')" required></div></td><td class="col-md-2 mt-3"><div><label for="txtCertificationValidThru' + (count + 1) + '" class="form-label">Valid Thru:</label><input type="text" id="txtCertificationValidThru' + (count + 1) + '" class="form-control datepicker" onchange="getCertificationValidThru(' + (count + 1) + ')" required></div></td><td class="col-md-2 mt-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addCertificationRow(' + (count + 1) + ')">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeCertificationRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
     certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
     $("#certificationdata").val(JSON.stringify(certificationInfo));
 
-    $('#txtCertificationValidFrom' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtCertificationValidFrom' + (count + 1)).datepicker();
 
-    $('#txtCertificationValidThru' + (count + 1)).datepicker({
-        changeMonth: true,
-        changeYear: true,
-        showButtonPanel: true,
-        dateFormat: 'M yy',
-        onClose: function (dateText, inst) {
-            var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
-            var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();
-            $(this).datepicker('setDate', new Date(year, month, 1));
-        }
-    });
+    $('#txtCertificationValidThru' + (count + 1)).datepicker();
 }
 
 function removeCertificationRow(serial) {
     certificationInfo.splice(serial - 1);
     $("#certificationdata").val(JSON.stringify(certificationInfo));
-    document.getElementById("emprow" + serial).remove();
+    document.getElementById("certificatiorow" + serial).remove();
 }
 
 function getCertification(serial) {

@@ -24,3 +24,7 @@ h1 {
     color: blue !important;
     text-align: center;
 }
+
+.label-height {
+    margin-top: 3% !important;
+}

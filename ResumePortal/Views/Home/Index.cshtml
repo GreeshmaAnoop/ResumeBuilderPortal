@@ -5,7 +5,7 @@
 <h1>
     <strong>Resume Portal</strong>
 </h1>
-<form method="post" id="resumeForm" enctype="multipart/form-data" asp-controller="Home" asp-action="Index">
+<form method="post" id="resumeForm" enctype="multipart/form-data" asp-controller="Home" asp-action="Index" class="g-3 needs-validation" novalidate>
     <div class="text-center">
         <div class="accordion" id="accordionExample">
             <div class="accordion-item">
@@ -21,42 +21,42 @@
                                 <div>
                                     <label for="profilePhoto" class="form-label photo-header">Photo(300x303)</label>
                                     <button type="button" id="profilePhoto" class="h-photoSection form-control cropme" style="outline: none;" aria-describedby="photoHelp">
-                                        <svg class="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 text-gray-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="camera w-5 text-gray-400">
                                             <path fill-rule="evenodd" d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.586a1 1 0 0 1-.707-.293l-1.121-1.121A2 2 0 0 0 11.172 3H8.828a2 2 0 0 0-1.414.586L6.293 4.707A1 1 0 0 1 5.586 5H4zm6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd"></path>
                                         </svg>
                                     </button>
                                     @Html.HiddenFor(mode => Model.ProfileImage, new { @id = "hdnProfileImage" })
-                                    <small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>
+                                    @*<small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>*@
                                 </div>
                             </div>
                             <div class="col-md-10 row">
                                 <div class="col-md-4 mt-3">
-                                    <label for="txtFirstName" class="form-label ">First name:</label>
-                                    @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "txtFirstName" })
+                                    <label for="txtFirstName" class="form-label ">First name<span class="red">*</span>:</label>
+                                    @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "txtFirstNam", @required  = "required" })
                                 </div>
                                 <div class="col-md-4 mt-3">
                                     <label for="txtMiddleName" class="form-label">Middle name:</label>
                                     @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control", @id = "txtMiddleName" })
                                 </div>
                                 <div class="col-md-4 mt-3">
-                                    <label for="txtLastName" class="form-label">Last name:</label>
-                                    @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "txtLastName" })
+                                    <label for="txtLastName" class="form-label">Last name<span class="red">*</span>:</label>
+                                    @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "txtLastName", @required  = "required" })
                                 </div>
                                 <div class="col-md-6 mt-3">
-                                    <label for="txtDesignation" class="form-label">Designation:</label>
-                                    @Html.TextBoxFor(model => model.Designation, new { @class = "form-control", @id = "txtDesignation"})
+                                    <label for="txtDesignation" class="form-label">Designation<span class="red">*</span>:</label>
+                                    @Html.TextBoxFor(model => model.Designation, new { @class = "form-control", @id = "txtDesignation", @required  = "required"})
                                 </div>
                                 <div class="col-md-6 mt-3">
-                                    <label for="gender" class="form-label">Gender:</label>
+                                    <label for="gender" class="form-label">Gender<span class="red">*</span>:</label>
                                     <br />
-                                    <div class="form-check form-check-inline" style="float:left;">
-                                        @Html.RadioButtonFor(model => model.Gender, true, new { @class = "form-check-input", @id = "flexRadioMale"})
+                                    <div class="form-check form-check-inline" style="float:left; margin-top: 3% !important;">
+                                        @Html.RadioButtonFor(model => model.Gender, true, new { @class = "form-check-input ", @id = "flexRadioMale", @required  = "required"})
                                         <label class="form-check-label" for="flexRadioMale">
                                             Male
                                         </label>
                                     </div>
-                                    <div class="form-check form-check-inline">
-                                        @Html.RadioButtonFor(model => model.Gender, false, new { @class = "form-check-input", @id = "flexRadioFemale"})
+                                    <div class="form-check form-check-inline" style="margin-top: 3% !important;">
+                                        @Html.RadioButtonFor(model => model.Gender, false, new { @class = "form-check-input label-height", @id = "flexRadioFemale", @required  = "required"})
                                         <label class="form-check-label" for="flexRadioFemale">
                                             Female
                                         </label>
@@ -67,11 +67,11 @@
                         <div class="col-md-12 row">
                             <div class="col-md-6">
                                 <label for="txtEditor" class="form-label">Description:</label>
-                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control col-mt-3", @id = "txtEditor"})
+                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required"})
                             </div>
                             <div class="col-md-6">
                                 <label for="txtEditor" class="form-label">Key skills & Activities:</label>
-                                @Html.TextAreaFor(model => model.KeySkills, new { @class = "form-control col-mt-3", @id = "txtEditor"})
+                                @Html.TextAreaFor(model => model.KeySkills, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required"})
                             </div>
                         </div>
                     </div>
@@ -94,25 +94,25 @@
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtCompany1" class="form-label">Organization:</label>
-                                                <input type="text" id="txtCompany1" class="form-control" onblur="getCompany(1)" />
+                                                <input type="text" id="txtCompany1" class="form-control" onblur="getCompany(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtDesignation1" class="form-label">Designation:</label>
-                                                <input type="text" id="txtDesignation1" class="form-control" onblur="getDesignation(1)" />
+                                                <input type="text" id="txtDesignation1" class="form-control" onblur="getDesignation(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
                                                 <label for="txtCompanyStartDate1" class="form-label">Start Date:</label>
-                                                <input type="text" id="txtCompanyStartDate1" class="form-control datepicker" onblur="getEmploymentStartDate(1)" />
+                                                <input type="text" id="txtCompanyStartDate1" class="form-control datepicker" onchange="getEmploymentStartDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
                                                 <label for="txtCompanyEndDate1" class="form-label">End Date:</label>
-                                                <input type="text" id="txtCompanyEndDate1" class="form-control datepicker" onblur="getEmploymentEndDate(1)" />
+                                                <input type="text" id="txtCompanyEndDate1" class="form-control datepicker" onchange="getEmploymentEndDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
@@ -155,22 +155,22 @@
                                     <tr id="rowid1" class="col-md-12 row">
                                         <td class="col-md-2">
                                             <div>
-                                                <input type="text" id="txtEducation1" class="form-control " onblur="getEducation(1)" />
+                                                <input type="text" id="txtEducation1" class="form-control " onblur="getEducation(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
-                                                <input type="text" id="txtSchool1" class="form-control  schoolinfo" onblur="getSchool(1)" />
+                                                <input type="text" id="txtSchool1" class="form-control  schoolinfo" onblur="getSchool(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
                                             <div>
-                                                <input type="text" id="txtStartMonth1" class="form-control  datepicker" onblur="getStartDate(1)" />
+                                                <input type="text" id="txtStartMonth1" class="form-control  datepicker" onchange="getStartDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
                                             <div>
-                                                <input type="text" id="txtEndMonth1" class="form-control  datepicker" onblur="getEndDate(1)" />
+                                                <input type="text" id="txtEndMonth1" class="form-control  datepicker" onchange="getEndDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
@@ -217,25 +217,25 @@
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtProjectName1" class="form-label">Project Name:</label>
-                                                <input type="text" id="txtProjectName1" class="form-control" onblur="getProjectName(1)" />
+                                                <input type="text" id="txtProjectName1" class="form-control" onblur="getProjectName(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtProjectStartDate1" class="form-label">Start Date:</label>
-                                                <input type="text" id="txtProjectStartDate1" class="form-control datepicker" onblur="getProjectStartDate(1)" />
+                                                <input type="text" id="txtProjectStartDate1" class="form-control datepicker" onchange="getProjectStartDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtProjectEndDate1" class="form-label">End Date:</label>
-                                                <input type="text" id="txtProjectEndDate1" class="form-control datepicker" onblur="getProjectEndDate(1)" />
+                                                <input type="text" id="txtProjectEndDate1" class="form-control datepicker" onchange="getProjectEndDate(1)" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
                                             <div>
                                                 <br />
-                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addProjectRow(1)" />
+                                                <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addProjectRow(1)" required />
                                             </div>
                                         </td>
                                     </tr>
@@ -243,19 +243,19 @@
                                         <td class="col-md-4">
                                             <div>
                                                 <label for="txtProjectDescription1" class="form-label">Project Description:</label>
-                                                <textarea class="form-control rounded-0" id="txtProjectDescription1" onblur="getProjectDescription(1)"></textarea>
+                                                <textarea class="form-control rounded-0" id="txtProjectDescription1" onblur="getProjectDescription(1)" required></textarea>
                                             </div>
                                         </td>
                                         <td class="col-md-4">
                                             <div>
                                                 <label for="txtRoles1" class="form-label">Roles & responsibilities:</label>
-                                                <textarea class="form-control rounded-0" id="txtRoles1" onblur="getRole(1)"></textarea>
+                                                <textarea class="form-control rounded-0" id="txtRoles1" onblur="getRole(1)" required></textarea>
                                             </div>
                                         </td>
                                         <td class="col-md-4">
                                             <div>
                                                 <label for="txtProjectTechnologies1" class="form-label">Technologies:</label>
-                                                <textarea class="form-control rounded-0" id="txtProjectTechnologies1" onblur="getprojectTechnologies(1)"></textarea>
+                                                <textarea class="form-control rounded-0" id="txtProjectTechnologies1" onblur="getprojectTechnologies(1)" required></textarea>
                                             </div>
                                         </td>
                                     </tr>
@@ -277,15 +277,15 @@
                         <div class="col-md-12 row">
                             <div class="col-md-4 mt-3">
                                 <label for="txtTechnologies" class="form-label">Technologies;</label>
-                                @Html.TextAreaFor(model => model.Technologies, new { @class = "form-control", @id = "txtTechnologies" })
+                                @Html.TextAreaFor(model => model.Technologies, new { @class = "form-control", @id = "txtTechnologies", @required  = "required" })
                             </div>
                             <div class="col-md-4 mt-3">
                                 <label for="txtPlatforms" class="form-label">Platforms;</label>
-                                @Html.TextAreaFor(model => model.Platforms, new { @class = "form-control", @id = "txtPlatforms" })
+                                @Html.TextAreaFor(model => model.Platforms, new { @class = "form-control", @id = "txtPlatforms", @required  = "required" })
                             </div>
                             <div class="col-md-4 mt-3">
                                 <label for="txtSpecialization" class="form-label">Specializations;</label>
-                                @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization" })
+                                @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization", @required  = "required" })
                             </div>
                         </div>
                     </div>
@@ -307,25 +307,25 @@
                                     <td class="col-md-3 mt-3">
                                         <div>
                                             <label for="txtCertification1" class="form-label">Certification Summary:</label>
-                                            <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" />
+                                            <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" required />
                                         </div>
                                     </td>
                                     <td class="col-md-3 mt-3">
                                         <div>
                                             <label for="txtIssuingAuthority1" class="form-label">Issuing Authority:</label>
-                                            <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" />
+                                            <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" required />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtCertificationValidFrom1" class="form-label">Valid From:</label>
-                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onblur="getCertificationValidFrom(1)" />
+                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onchange="getCertificationValidFrom(1)" required />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtCertificationValidThru1" class="form-label">Valid Thru:</label>
-                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onblur="getCertificationValidThru(1)" />
+                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onchange="getCertificationValidThru(1)" required />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
@@ -346,7 +346,7 @@
                     &nbsp;
                 </div>
                 <div class="col-md-3 mt-3">
-                    <input type="button" style="float: right;" class="btn btn-primary" value="Generate Resume" onclick="submitForm()" />
+                    <input type="submit" style="float: right;" class="btn btn-primary" value="Generate Resume" onclick="submitForm()" />
                 </div>
             </div>
         </div>
