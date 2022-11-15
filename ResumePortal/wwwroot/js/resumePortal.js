@@ -4,13 +4,11 @@ var employmentInfo = [];
 var certificationInfo = [];
 $(document).ready(function () {
     $('.cropme').simpleCropper();
-    $("#txtdob").datepicker();
     educationInfo.push({ discipline: "", school: "", startdate: "", enddate: "", gradetype: "", percentage: "" });
     employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
     projectInfo.push({ name: "", startDate: "", endDate: "", description: "", responsibilities: "", technologies: "" });
     certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
-    $('.datepicker').datepicker();
-    $('.datepicker').datepicker();
+    $('.datepicker').datepicker({ dateFormat: "dd-mm-yy" });
 });
 
 function submitForm() {
@@ -85,9 +83,9 @@ function addEducationRow(index) {
     educationInfo.push({ discipline: "", school: "", startdate: "", enddate: "", gradetype: "", percentage: "" });
     $("#educationdata").val(JSON.stringify(educationInfo));
 
-    $('#txtStartMonth' + (count + 1)).datepicker();
+    $('#txtStartMonth' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 
-    $('#txtEndMonth' + (count + 1)).datepicker();
+    $('#txtEndMonth' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 }
 
 function removeEducationRow(serial) {
@@ -102,16 +100,16 @@ function addEmploymentRow(index) {
     var count = $('#tblEmployement tr').length;
     $("#tbdEmployement").append('<tr id="emprow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtCompany' + (count + 1) + '" class="form-label">Organization:</label><input type="text" id="txtCompany' + (count + 1) + '" class="form-control" onblur="getCompany(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtDesignation' + (count + 1) + '" class="form-label">Designation:</label><input type="text" id="txtDesignation' + (count + 1) + '" class="form-control" onblur="getDesignation(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><label for="txtCompanyStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtCompanyStartDate' + (count + 1) + '" class="form-control" onchange="getEmploymentStartDate(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><label for="txtCompanyEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtCompanyEndDate' + (count + 1) + '" class="form-control" onchange="getEmploymentEndDate(' + (count + 1) + ')" required></div></td><td class="col-md-2"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addEmploymentRow()">&nbsp &nbsp<input type="button" value="Remove" class="btn btn-primary" onclick="removeEmploymentRow(' + (count + 1) + ')" style="margin-top:.5rem!important"></div></td></tr>');
     employmentInfo.push({ companyName: "", designation: "", startdate: "", enddate: "" });
-    $("#employmentdata").val(JSON.stringify(educationInfo));
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
 
-    $('#txtCompanyStartDate' + (count + 1)).datepicker();
+    $('#txtCompanyStartDate' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 
-    $('#txtCompanyEndDate' + (count + 1)).datepicker();
+    $('#txtCompanyEndDate' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 }
 
 function removeEmploymentRow(serial) {
     employmentInfo.splice(serial - 1);
-    $("#employmentdata").val(JSON.stringify(educationInfo));
+    $("#employmentdata").val(JSON.stringify(employmentInfo));
     document.getElementById("emprow" + serial).remove();
 }
 
@@ -146,8 +144,8 @@ function addProjectRow() {
     $("#tbdProject").append('<tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-3"><div><label for="txtProjectName' + (count + 1) + '" class="form-label">Project Name:</label><input type="text" id="txtProjectName' + (count + 1) + '" class="form-control" onblur="getProjectName(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtProjectStartDate' + (count + 1) + '" class="form-label">Start Date:</label><input type="text" id="txtProjectStartDate' + (count + 1) + '" class="form-control" onchange="getProjectStartDate(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><label for="txtProjectEndDate' + (count + 1) + '" class="form-label">End Date:</label><input type="text" id="txtProjectEndDate' + (count + 1) + '" class="form-control" onchange="getProjectEndDate(' + (count + 1) + ')" required></div></td><td class="col-md-3"><div><br><input type="button" value="Add" id="btnoptions" style="float:left;margin-top:.5rem!important" class="btn btn-primary" onclick="addProjectRow(' + (count + 1) + ')"><input type="button" value="Remove" id="btnoptions" style="margin-top: 0.5rem !important;" class="btn btn-primary" onclick="removeProjectRow(' + (count + 1) + ')" /></div></td></tr><tr id="projectrow' + (count + 1) + '" class="col-md-12 row"><td class="col-md-4"><div><label for="txtProjectDescription' + (count + 1) + '" class="form-label">Project Description:</label><textarea class="form-control rounded-0" id="txtProjectDescription' + (count + 1) + '" onblur="getProjectDescription(' + (count + 1) + ')" required></textarea></div></td><td class="col-md-4"><div><label for="txtRoles' + (count + 1) + '" class="form-label">Roles & responsibilities:</label><textarea class="form-control rounded-0" id="txtRoles' + (count + 1) + '" onblur="getRole(' + (count + 1) + ')" required></textarea></div></td><td class="col-md-4"><div><label for="txtProjectTechnologies' + (count + 1) + '" class="form-label">Technologies:</label><textarea class="form-control rounded-0" id="txtProjectTechnologies' + (count + 1) + '" onblur="getprojectTechnologies(' + (count + 1) + ')" required></textarea></div></td></tr>');
     projectInfo.push({ name: "", startDate: "", endDate: "", description: "", responsibilities: "", technologies: "" });
     $("#emploementdata").val(projectInfo);
-    $('#txtProjectStartDate' + (count + 1)).datepicker();
-    $('#txtProjectEndDate' + (count + 1)).datepicker();
+    $('#txtProjectStartDate' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
+    $('#txtProjectEndDate' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 }
 
 function removeProjectRow(serial) {
@@ -201,9 +199,9 @@ function addCertificationRow(index) {
     certificationInfo.push({ description: "", issuer: "", validFrom: "", validThru: "'" });
     $("#certificationdata").val(JSON.stringify(certificationInfo));
 
-    $('#txtCertificationValidFrom' + (count + 1)).datepicker();
+    $('#txtCertificationValidFrom' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 
-    $('#txtCertificationValidThru' + (count + 1)).datepicker();
+    $('#txtCertificationValidThru' + (count + 1)).datepicker({ dateFormat: "dd-mm-yy" });
 }
 
 function removeCertificationRow(serial) {
