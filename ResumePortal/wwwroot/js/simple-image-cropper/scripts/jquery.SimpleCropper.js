@@ -209,6 +209,7 @@
             var dataUrl = canvas.toDataURL();
             var imageFoo = document.createElement('img');
             imageFoo.src = dataUrl;
+            imageFoo.id = "imgProfile";
             $("#hdnProfileImage").val(dataUrl);
             // Append it to the body element
             $('#preview').delay(100).hide();
@@ -217,11 +218,11 @@
             file_display_area.append(imageFoo);
 
             if (onComplete) onComplete(
-                {                    
+                {
                     "original": { "filename": image_filename, "base64": original_data, "width": current_image.width, "height": current_image.height },
                     "crop": { "x": (x1 * kw), "y": (y1 * kh), "width": (sw * kw), "height": (sh * kh) }
                 }
-               );
+            );
         }
 
         $(window).resize(function () {

@@ -25,7 +25,7 @@
                                             <path fill-rule="evenodd" d="M4 5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.586a1 1 0 0 1-.707-.293l-1.121-1.121A2 2 0 0 0 11.172 3H8.828a2 2 0 0 0-1.414.586L6.293 4.707A1 1 0 0 1 5.586 5H4zm6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" clip-rule="evenodd"></path>
                                         </svg>
                                     </button>
-                                    <input type="button" class="form-label" value="Remove" />
+                                    <a href="#" id="lnkRemoveImage" style="margin-right: 30%;"><i class="fa-solid fa-trash"></i></a>
                                     @Html.HiddenFor(mode => Model.ProfileImage, new { @id = "hdnProfileImage" })
                                     @*<small id="photoHelp" class="form-text text-muted">Not more than 60 kb</small>*@
                                 </div>
@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="col-md-4 mt-3">
                                     <label for="txtMiddleName" class="form-label">Middle name:</label>
-                                    @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control", @id = "txtMiddleName" })
+                                    @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control", @id = "txtMiddleName", @formnovalidate="formnovalidate" })
                                 </div>
                                 <div class="col-md-4 mt-3">
                                     <label for="txtLastName" class="form-label">Last name<span class="red">*</span>:</label>
@@ -308,25 +308,25 @@
                                     <td class="col-md-3 mt-3">
                                         <div>
                                             <label for="txtCertification1" class="form-label">Certification Summary:</label>
-                                            <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" required />
+                                            <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" formnovalidate />
                                         </div>
                                     </td>
                                     <td class="col-md-3 mt-3">
                                         <div>
                                             <label for="txtIssuingAuthority1" class="form-label">Issuing Authority:</label>
-                                            <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" required />
+                                            <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" formnovalidate />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtCertificationValidFrom1" class="form-label">Valid From:</label>
-                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onchange="getCertificationValidFrom(1)" required />
+                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onchange="getCertificationValidFrom(1)" formnovalidate />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtCertificationValidThru1" class="form-label">Valid Thru:</label>
-                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onchange="getCertificationValidThru(1)" required />
+                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onchange="getCertificationValidThru(1)" formnovalidate />
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
