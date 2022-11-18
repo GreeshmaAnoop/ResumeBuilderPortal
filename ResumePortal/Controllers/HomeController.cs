@@ -68,7 +68,8 @@ namespace ResumePortal.Controllers
                         CompanyName = data.CompanyName,
                         Designation = data.Designation,
                         StartDate = Convert.ToDateTime(data.StartDate).ToString("MMM yyyy"),
-                        EndDate = Convert.ToDateTime(data.EndDate).ToString("MMM yyyy")
+                        isCurrentEmployee = data.CurrentEmployer,                        
+                        EndDate = data.CurrentEmployer?"":Convert.ToDateTime(data.EndDate).ToString("MMM yyyy")
                     });
                 }
             }
@@ -104,7 +105,8 @@ namespace ResumePortal.Controllers
                         Description = data.Description,
                         Issuer = data.Issuer,
                         ValidFrom = Convert.ToDateTime(data.ValidFrom).ToString("MMM yyyy"),
-                        ValidThru = Convert.ToDateTime(data.ValidThru).ToString("MMM yyyy"),
+                        CertificateDoesNotExpire = data.CertificateDoesNotExpire,
+                        ValidThru = data.CertificateDoesNotExpire?"":Convert.ToDateTime(data.ValidThru).ToString("MMM yyyy"),
                     });
                 }
             }

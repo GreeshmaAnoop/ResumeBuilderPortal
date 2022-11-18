@@ -18,7 +18,7 @@ namespace ResumeDocumentParser
         public string Specialization { get; set; }
         public string Tools { get; set; }
         public string Domains { get; set; }
-        public string Others { get; set; }
+        public string Others { get; set; }        
         public ICollection<Employer> Employers { get; set; } = new ObservableCollection<Employer>();
         public ICollection<Project> Projects { get; set; } = new ObservableCollection<Project>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();
@@ -42,7 +42,7 @@ namespace ResumeDocumentParser
         public string Designation { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
-        public bool CurrentEmployer { get; set; }
+        public bool isCurrentEmployee { get; set; }
     }
 
     public class Project

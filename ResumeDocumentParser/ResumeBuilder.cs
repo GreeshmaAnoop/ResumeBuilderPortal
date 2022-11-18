@@ -103,7 +103,11 @@ namespace ResumeDocumentParser
                 {
                     range.InsertAfter(certificate.Description);
                     range.InsertAfter(String.IsNullOrEmpty(certificate.Issuer) ? "," : (", " + certificate.Issuer + ", "));
-                    range.InsertAfter("Validity: " + certificate.ValidFrom + " - " + certificate.ValidThru);
+                    range.InsertAfter("Validity: ");
+                    if(certificate.CertificateDoesNotExpire)
+                        range.InsertAfter("Doesn't Expire");
+                    else
+                        range.InsertAfter(certificate.ValidFrom + " - " + certificate.ValidThru);
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
@@ -147,6 +151,10 @@ namespace ResumeDocumentParser
                     range.Collapse(WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
                     range.InsertAfter(emp.Designation + ", ");
+                    if(emp.isCurrentEmployee)
+                    {
+                        emp.EndDate = "Current";
+                    }
                     range.InsertAfter("From: " + emp.StartDate + " - To: " + emp.EndDate);
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(WdCollapseDirection.wdCollapseEnd);
