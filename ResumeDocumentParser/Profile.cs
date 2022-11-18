@@ -16,6 +16,9 @@ namespace ResumeDocumentParser
         public string Technologies { get; set; }
         public string Platforms { get; set; }
         public string Specialization { get; set; }
+        public string Tools { get; set; }
+        public string Domains { get; set; }
+        public string Others { get; set; }
         public ICollection<Employer> Employers { get; set; } = new ObservableCollection<Employer>();
         public ICollection<Project> Projects { get; set; } = new ObservableCollection<Project>();
         public ICollection<Education> EducationDetails { get; set; } = new ObservableCollection<Education>();

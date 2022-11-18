@@ -146,10 +146,11 @@ namespace ResumeDocumentParser
                     range.Font.Bold = Convert.ToInt32(true);
                     range.Collapse(WdCollapseDirection.wdCollapseEnd);
                     range.InsertAfter("\r\n");
-                    range.InsertAfter(emp.Designation + "\r\n");
+                    range.InsertAfter(emp.Designation + ", ");
                     range.InsertAfter("From: " + emp.StartDate + " - To: " + emp.EndDate);
                     range.Font.Bold = Convert.ToInt32(false);
                     range.Collapse(WdCollapseDirection.wdCollapseEnd);
+                    range.InsertAfter("\r\n");
                     range.InsertAfter("\r\n");
                 }
         }
@@ -241,6 +242,37 @@ namespace ResumeDocumentParser
                 range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
                 range.InsertAfter("\r\n");
             }
+            if (!string.IsNullOrEmpty(_profile.Tools))
+            {
+                range.InsertAfter("Tools: ");
+                range.Font.Bold = Convert.ToInt32(true);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Tools);
+                range.Font.Bold = Convert.ToInt32(false);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter("\r\n");
+            }
+            if (!string.IsNullOrEmpty(_profile.Domains))
+            {
+                range.InsertAfter("Domains: ");
+                range.Font.Bold = Convert.ToInt32(true);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Domains);
+                range.Font.Bold = Convert.ToInt32(false);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter("\r\n");
+            }
+            if (!string.IsNullOrEmpty(_profile.Others))
+            {
+                range.InsertAfter("Others: ");
+                range.Font.Bold = Convert.ToInt32(true);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter(_profile.Others);
+                range.Font.Bold = Convert.ToInt32(false);
+                range.Collapse(Microsoft.Office.Interop.Word.WdCollapseDirection.wdCollapseEnd);
+                range.InsertAfter("\r\n");
+            }
+
 
         }
 
