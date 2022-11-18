@@ -1,15 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResumeDocumentParser;
 using System.Collections.Generic;
-using System.Net.Http.Json;
-using System.Linq;
-using System.Text.Json.Serialization;
 using Newtonsoft.Json;
 using System.IO;
 using System.Collections.ObjectModel;
-using System.Globalization;
 using System;
-using Microsoft.Office.Interop.Word;
 
 namespace ResumePortal.Controllers
 {
@@ -32,6 +27,7 @@ namespace ResumePortal.Controllers
             profile.MiddleName = resumePortalModel.MiddleName;
             profile.LastName = resumePortalModel.LastName;
             profile.Designation = resumePortalModel.Designation;
+
             if (!string.IsNullOrEmpty(resumePortalModel.EducationInfo))
                 educations = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Education>>(resumePortalModel.EducationInfo);
 
@@ -53,6 +49,7 @@ namespace ResumePortal.Controllers
 
             if (!string.IsNullOrEmpty(resumePortalModel.ProfileImage))
                 profile.ProfileImage = resumePortalModel.ProfileImage.Split(',')[1];
+
             profile.Description = resumePortalModel.Description;
             profile.Platforms = resumePortalModel.Platforms;
             profile.Specialization = resumePortalModel.Specialization;
@@ -66,7 +63,7 @@ namespace ResumePortal.Controllers
             {
                 foreach (var data in employers)
                 {
-                    profile.Employers.Add(new Employer()
+                    profile.Employers.Add(new ResumeDocumentParser.Employer()
                     {
                         CompanyName = data.CompanyName,
                         Designation = data.Designation,
@@ -75,6 +72,7 @@ namespace ResumePortal.Controllers
                     });
                 }
             }
+
             if (!string.IsNullOrEmpty(resumePortalModel.ProjectInfo))
                 projects = JsonConvert.DeserializeObject<ICollection<ResumeDocumentParser.Project>>(resumePortalModel.ProjectInfo);
 
@@ -96,11 +94,12 @@ namespace ResumePortal.Controllers
 
             if (!string.IsNullOrEmpty(resumePortalModel.CertificationInfo))
                 certifications = JsonConvert.DeserializeObject<ICollection<Certification>>(resumePortalModel.CertificationInfo);
+
             if (certifications != null)
             {
                 foreach (var data in certifications)
                 {
-                    profile.Certifications.Add(new Certification()
+                    profile.Certifications.Add(new ResumeDocumentParser.Certification()
                     {
                         Description = data.Description,
                         Issuer = data.Issuer,

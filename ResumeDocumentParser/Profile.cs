@@ -33,6 +33,7 @@ namespace ResumeDocumentParser
         public string Issuer { get; set; }
         public string ValidFrom { get; set; }
         public string ValidThru { get; set; }
+        public bool CertificateDoesNotExpire { get; set; }
     }
 
     public class Employer
@@ -41,6 +42,7 @@ namespace ResumeDocumentParser
         public string Designation { get; set; }
         public string StartDate { get; set; }
         public string EndDate { get; set; }
+        public bool CurrentEmployer { get; set; }
     }
 
     public class Project

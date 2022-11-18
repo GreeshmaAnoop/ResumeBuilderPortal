@@ -32,20 +32,20 @@
                             </div>
                             <div class="col-md-10 row">
                                 <div class="col-md-4 mt-3">
-                                    <label for="txtFirstName" class="form-label ">First name<span class="red">*</span>:</label>
-                                    @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "txtFirstName", @required  = "required", autocomplete = "off" })
+                                    <label for="txtFirstName" class="form-label ">First Name<span class="red">*</span>:</label>
+                                    @Html.TextBoxFor(model => model.FirstName, new { @class = "form-control", @id = "txtFirstName", @required  = "required", autocomplete = "off", placeholder = "First name" })
                                 </div>
                                 <div class="col-md-4 mt-3">
-                                    <label for="txtMiddleName" class="form-label">Middle name:</label>
-                                    @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control", @id = "txtMiddleName", @formnovalidate="formnovalidate", autocomplete = "off" })
+                                    <label for="txtMiddleName" class="form-label">Middle Name:</label>
+                                    @Html.TextBoxFor(model => model.MiddleName, new { @class = "form-control", @id = "txtMiddleName", @formnovalidate="formnovalidate", autocomplete = "off", placeholder = "Middle name" })
                                 </div>
                                 <div class="col-md-4 mt-3">
-                                    <label for="txtLastName" class="form-label">Last name<span class="red">*</span>:</label>
-                                    @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "txtLastName", @required  = "required", autocomplete = "off" })
+                                    <label for="txtLastName" class="form-label">Last Name<span class="red">*</span>:</label>
+                                    @Html.TextBoxFor(model => model.LastName, new { @class = "form-control", @id = "txtLastName", @required  = "required", autocomplete = "off", placeholder = "Last name" })
                                 </div>
                                 <div class="col-md-6 mt-3">
                                     <label for="txtDesignation" class="form-label">Designation<span class="red">*</span>:</label>
-                                    @Html.TextBoxFor(model => model.Designation, new { @class = "form-control", @id = "txtDesignation", @required  = "required", autocomplete = "off" })
+                                    @Html.TextBoxFor(model => model.Designation, new { @class = "form-control", @id = "txtDesignation", @required  = "required", autocomplete = "off", placeholder = "Description" })
                                 </div>
                                 <div class="col-md-6 mt-3">
                                     <label for="gender" class="form-label">Gender<span class="red">*</span>:</label>
@@ -67,12 +67,12 @@
                         </div>
                         <div class="col-md-12 row">
                             <div class="col-md-6">
-                                <label for="txtEditor" class="form-label">Description:</label>
-                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required"})
+                                <label for="txtEditor" class="form-label">Career Summary:</label>
+                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required", placeholder = "Career summary" })
                             </div>
                             <div class="col-md-6">
-                                <label for="txtEditor" class="form-label">Key skills & Activities:</label>
-                                @Html.TextAreaFor(model => model.KeySkills, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required"})
+                                <label for="txtEditor" class="form-label">Key Skills & Activities:</label>
+                                @Html.TextAreaFor(model => model.KeySkills, new { @class = "form-control col-mt-3", @id = "txtEditor", @required  = "required", placeholder = "Ex: Agile, scrum, data modelling, debugging"})
                             </div>
                         </div>
                     </div>
@@ -98,7 +98,7 @@
                                                 <input type="text" id="txtCompany1" class="form-control" onblur="getCompany(1)" autocomplete="off" required />
                                             </div>
                                         </td>
-                                        <td class="col-md-3">
+                                        <td class="col-md-2">
                                             <div>
                                                 <label for="txtDesignation1" class="form-label">Designation:</label>
                                                 <input type="text" id="txtDesignation1" class="form-control" onblur="getDesignation(1)" autocomplete="off" required />
@@ -106,17 +106,25 @@
                                         </td>
                                         <td class="col-md-2">
                                             <div>
-                                                <label for="txtCompanyStartDate1" class="form-label">Start Date:</label>
-                                                <input type="text" id="txtCompanyStartDate1" class="form-control datepicker" onchange="getEmploymentStartDate(1)" autocomplete="off" required />
+                                                <label for="txtCompanyStartDate_1" class="form-label">Start Date:</label>
+                                                <input type="text" id="txtCompanyStartDate_1" class="form-control datepicker" onchange="getEmploymentStartDate(1)" autocomplete="off" required />
+                                            </div>
+                                        </td>
+                                        <td class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" style="margin-top: 25% !important;" value="" id="chkCurrentEmployer_1" onchange="getCurrentEmployer(1)">
+                                                <label class="form-check-label" style="margin-top: 22% !important;" for="chkCurrentEmployer_1">
+                                                    Current Employer
+                                                </label>
                                             </div>
                                         </td>
                                         <td class="col-md-2">
                                             <div>
-                                                <label for="txtCompanyEndDate1" class="form-label">End Date:</label>
-                                                <input type="text" id="txtCompanyEndDate1" class="form-control datepicker" onchange="getEmploymentEndDate(1)" autocomplete="off" required />
+                                                <label for="txtCompanyEndDate_1" class="form-label">End Date:</label>
+                                                <input type="text" id="txtCompanyEndDate_1" class="form-control datepicker" onchange="getEmploymentEndDate(1)" autocomplete="off" required />
                                             </div>
                                         </td>
-                                        <td class="col-md-2">
+                                        <td class="col-md-1">
                                             <div>
                                                 <br />
                                                 <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addEmploymentRow()" />
@@ -166,12 +174,12 @@
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
                                             <div>
-                                                <input type="text" id="txtStartMonth1" class="form-control  datepicker" onchange="getStartDate(1)" autocomplete="off" required />
+                                                <input type="text" id="txtStartMonth_1" class="form-control datepicker" onchange="getStartDate(1)" autocomplete="off" required />
                                             </div>
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
                                             <div>
-                                                <input type="text" id="txtEndMonth1" class="form-control  datepicker" onchange="getEndDate(1)" autocomplete="off" required />
+                                                <input type="text" id="txtEndMonth_1" class="form-control datepicker" onchange="getEndDate(1)" autocomplete="off" required />
                                             </div>
                                         </td>
                                         <td class="col-md-1" style="width: 12.499999995%">
@@ -224,13 +232,13 @@
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtProjectStartDate1" class="form-label">Start Date:</label>
-                                                <input type="text" id="txtProjectStartDate1" class="form-control datepicker" onchange="getProjectStartDate(1)" autocomplete="off" required />
+                                                <input type="text" id="txtProjectStartDate_1" class="form-control datepicker" onchange="getProjectStartDate(1)" autocomplete="off" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
                                             <div>
                                                 <label for="txtProjectEndDate1" class="form-label">End Date:</label>
-                                                <input type="text" id="txtProjectEndDate1" class="form-control datepicker" onchange="getProjectEndDate(1)" autocomplete="off" required />
+                                                <input type="text" id="txtProjectEndDate_1" class="form-control datepicker" onchange="getProjectEndDate(1)" autocomplete="off" required />
                                             </div>
                                         </td>
                                         <td class="col-md-3">
@@ -249,7 +257,7 @@
                                         </td>
                                         <td class="col-md-4">
                                             <div>
-                                                <label for="txtRoles1" class="form-label">Roles & responsibilities:</label>
+                                                <label for="txtRoles1" class="form-label">Roles & Responsibilities:</label>
                                                 <textarea class="form-control rounded-0" id="txtRoles1" onblur="getRole(1)" required></textarea>
                                             </div>
                                         </td>
@@ -289,6 +297,20 @@
                                 @Html.TextAreaFor(model => model.Specialization, new { @class = "form-control", @id = "txtSpecialization", @required  = "required" })
                             </div>
                         </div>
+                        <div class="col-md-12 row">
+                            <div class="col-md-4 mt-3">
+                                <label for="txtTechnologies" class="form-label">Tools:</label>
+                                @Html.TextAreaFor(model => model.Tools, new { @class = "form-control", @id = "txtTechnologies", @required  = "required" })
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label for="txtPlatforms" class="form-label">Domain(s):</label>
+                                @Html.TextAreaFor(model => model.Domains, new { @class = "form-control", @id = "txtPlatforms", @required  = "required" })
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label for="txtSpecialization" class="form-label">Others:</label>
+                                @Html.TextAreaFor(model => model.Others, new { @class = "form-control", @id = "txtSpecialization", @required  = "required" })
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -305,13 +327,13 @@
                         <table id="tblCertification" class="col-md-12 row">
                             <tbody id="tbdCertification">
                                 <tr id="certificatiorow1" class="col-md-12 row">
-                                    <td class="col-md-3 mt-3">
+                                    <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtCertification1" class="form-label">Certification Summary:</label>
                                             <input type="text" id="txtCertification1" class="form-control" onblur="getCertification(1)" autocomplete="off" formnovalidate />
                                         </div>
                                     </td>
-                                    <td class="col-md-3 mt-3">
+                                    <td class="col-md-2 mt-3">
                                         <div>
                                             <label for="txtIssuingAuthority1" class="form-label">Issuing Authority:</label>
                                             <input type="text" id="txtIssuingAuthority1" class="form-control" onblur="getCertificationIssuer(1)" autocomplete="off" formnovalidate />
@@ -319,17 +341,25 @@
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
-                                            <label for="txtCertificationValidFrom1" class="form-label">Valid From:</label>
-                                            <input type="text" id="txtCertificationValidFrom1" class="form-control datepicker" onchange="getCertificationValidFrom(1)" autocomplete="off" formnovalidate />
+                                            <label for="txtCertificationValidFrom_1" class="form-label">Valid From:</label>
+                                            <input type="text" id="txtCertificationValidFrom_1" class="form-control datepicker" onchange="getCertificationValidFrom(1)" autocomplete="off" formnovalidate />
+                                        </div>
+                                    </td>
+                                    <td class="col-md-2 mt-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" style="margin-top: 25% !important;" value="" id="chkCertificateExpire1" onchange="getCertificationExpiryDetails(1)">
+                                            <label class="form-check-label" style="margin-top: 22% !important;" for="chkCertificateExpire1">
+                                                Doesn't Expire
+                                            </label>
                                         </div>
                                     </td>
                                     <td class="col-md-2 mt-3">
                                         <div>
-                                            <label for="txtCertificationValidThru1" class="form-label">Valid Thru:</label>
-                                            <input type="text" id="txtCertificationValidThru1" class="form-control datepicker" onchange="getCertificationValidThru(1)" autocomplete="off" formnovalidate />
+                                            <label for="txtCertificationValidThru_1" class="form-label">Valid Thru:</label>
+                                            <input type="text" id="txtCertificationValidThru_1" class="form-control" onchange="getCertificationValidThru(1)" autocomplete="off" />
                                         </div>
                                     </td>
-                                    <td class="col-md-2 mt-3">
+                                    <td class="col-md-1 mt-3">
                                         <div>
                                             <br />
                                             <input type="button" value="Add" id="btnoptions" style="float: left; margin-top: 0.5rem !important;" class="btn btn-primary" onclick="addCertificationRow()" />
